@@ -1,5 +1,7 @@
 # TeddyPups U.A.E.
 
+**Live URL:** https://insta-biz-web-puppyclone-assignment.vercel.app
+
 A storybook-style website for a Dubai teacup puppy boutique: a day-to-night scrolling home page, a filterable puppy catalogue, puppy profiles with galleries and enquiry forms, and a small admin page for reading enquiries.
 
 ## Stack
