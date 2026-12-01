@@ -1,7 +1,10 @@
 "use server";
 
 import { z } from "zod";
+import { headers } from "next/headers";
 import { getPuppy } from "@/lib/puppies";
+import { db, ensureSchema } from "@/db";
+import { enquiries, type NewEnquiry } from "@/db/schema";
 
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please tell us your name.").max(80),
@@ -58,18 +61,37 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   }
 
   const data = parsed.data;
+  // Only keep puppy ids that match a real listing.
   const puppy = data.puppyId ? getPuppy(data.puppyId) : undefined;
-  const enquiry = { ...data, puppySlug: puppy?.slug ?? null, website: undefined, receivedAt: new Date().toISOString() };
+  const userAgent = (await headers()).get("user-agent")?.slice(0, 300) ?? null;
+  const row: NewEnquiry = {
+    source: data.source,
+    name: data.name,
+    phone: data.phone,
+    email: data.email || null,
+    area: data.area || null,
+    puppyId: puppy?.slug ?? null,
+    message: data.message || null,
+    userAgent,
+  };
 
-  if (!process.env.DATABASE_URL) {
-    // TODO(phase 3): persist with Drizzle + Neon, e.g.
-    //   await db.insert(enquiries).values(enquiry)
-    // and notify the team (email / WhatsApp Business API).
-    console.log("[enquiry]", enquiry);
+  if (!db) {
+    // No DATABASE_URL (local development): log instead of storing.
+    console.log("[enquiry]", row);
     return { status: "success" };
   }
 
-  // DATABASE_URL is set but the Neon/Drizzle layer isn't wired yet.
-  console.log("[enquiry] DATABASE_URL set; storage not implemented yet", enquiry);
-  return { status: "success" };
+  try {
+    await ensureSchema();
+    await db.insert(enquiries).values(row);
+    return { status: "success" };
+  } catch (err) {
+    // Log the details server-side only; never send them to the browser.
+    console.error("[enquiry] failed to save", err);
+    return {
+      status: "error",
+      message: "Sorry — we couldn't send that just now. Please try again, or message us on WhatsApp.",
+      values: raw as EnquiryState["values"],
+    };
+  }
 }
