@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Skyline } from "@/components/ui/Decor";
+import { Reveal } from "@/components/motion/Reveal";
 
 type TabKey = "local" | "imported";
 
@@ -131,14 +132,14 @@ export function TwoWaysTabs() {
 
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS[t.key].map(([title, body], i) => (
-              <li key={title} className="card-ink p-6">
+              <Reveal as="li" delay={i * 0.08} key={title} className="card-ink p-6">
                 <span aria-hidden="true" className={`grid size-12 place-items-center rounded-full text-xl ${STEP_TINTS[i]}`}>
                   {STEP_ICONS[i]}
                 </span>
                 <p className="mt-4 font-hand text-sm text-rust">Step {i + 1}</p>
                 <h4 className="font-plush text-xl font-black">{title}</h4>
                 <p className="mt-2 text-sm leading-relaxed text-cocoa-soft">{body}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>

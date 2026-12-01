@@ -3,15 +3,19 @@ import { showroom } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { PawTrail, Skyline } from "@/components/ui/Decor";
 import { Teddy } from "@/components/ui/Teddy";
+import { PlanePath } from "@/components/motion/PlanePath";
+import { Reveal } from "@/components/motion/Reveal";
 
 /** "Two ways to meet your puppy": a signpost splitting local vs imported. */
 export function Paths() {
   return (
     <section data-scene="paths" className="tp-scene tp-scene--paths overflow-hidden py-20 md:py-28" aria-labelledby="paths-title">
       <div className="container-tp">
-        <h2 id="paths-title" className="mx-auto max-w-3xl text-center font-plush text-5xl font-black md:text-7xl">
-          Two ways to meet your puppy
-        </h2>
+        <Reveal>
+          <h2 id="paths-title" className="mx-auto max-w-3xl text-center font-plush text-5xl font-black md:text-7xl">
+            Two ways to meet your puppy
+          </h2>
+        </Reveal>
 
         {/* signpost boards */}
         <div className="relative mx-auto mt-10 flex max-w-2xl justify-center" aria-hidden="true">
@@ -52,20 +56,13 @@ export function Paths() {
           <div>
             <h3 className="sr-only">Imported for you</h3>
             <div className="relative h-56 max-w-md">
-              <svg viewBox="0 0 420 220" className="absolute inset-0 h-full w-full" aria-hidden="true">
-                <path d="M40 190C90 70 230 40 360 70" fill="none" stroke="#a3491c" strokeWidth="3" strokeDasharray="4 9" strokeLinecap="round" />
-                <circle cx="40" cy="190" r="7" fill="#a3491c" />
-                <circle cx="372" cy="96" r="7" fill="#a3491c" />
-                <text x="20" y="215" className="font-hand" fontSize="16" fill="#2a170e">Korea</text>
-                <text x="350" y="125" className="font-hand" fontSize="16" fill="#2a170e">Dubai</text>
-                {/* plane */}
-                <g transform="translate(300 20) rotate(20)">
-                  <path d="M10 18 0 -8h14l20 26Z" fill="#c0602c" stroke="#2a170e" strokeWidth="3" strokeLinejoin="round" />
-                  <path d="M40 34 30 66H16l6-32Z" fill="#a3491c" stroke="#2a170e" strokeWidth="3" strokeLinejoin="round" />
-                  <ellipse cx="40" cy="28" rx="52" ry="18" fill="#fffdf8" stroke="#2a170e" strokeWidth="3.5" />
-                  <circle cx="52" cy="28" r="11" fill="#d58a3c" stroke="#2a170e" strokeWidth="3" />
-                </g>
-              </svg>
+              <PlanePath
+                className="absolute inset-0 h-full w-full overflow-visible"
+                viewBox="0 0 420 220"
+                d="M40 190C90 70 260 20 380 96"
+                from={{ x: 40, y: 190, label: "Korea" }}
+                to={{ x: 380, y: 96, label: "Dubai" }}
+              />
             </div>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-cocoa-soft">
               Exclusive Korean teacup puppies, delivered. Order from the world&apos;s most reputable breeders and let
@@ -76,7 +73,7 @@ export function Paths() {
             </Button>
           </div>
         </div>
-        <div data-pup-stop data-pose="sit" className="mx-auto mt-12 w-36 md:mt-16">
+        <div data-pup-stop data-say="this way!" data-pose="sit" className="mx-auto mt-12 w-36 md:mt-16">
           <Teddy pose="sit" />
         </div>
       </div>

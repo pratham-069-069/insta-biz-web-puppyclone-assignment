@@ -3,6 +3,8 @@ import { Figtree, Fraunces, Shantell_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppBar } from "@/components/layout/WhatsAppBar";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { PageCurtain } from "@/components/motion/PageCurtain";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -59,12 +61,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="pt-16 md:pt-20">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppBar />
+        <SmoothScroll>
+          <Header />
+          <main id="main" className="pt-16 md:pt-20">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppBar />
+          <PageCurtain />
+        </SmoothScroll>
       </body>
     </html>
   );

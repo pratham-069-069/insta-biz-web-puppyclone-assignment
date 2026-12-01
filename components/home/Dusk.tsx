@@ -3,6 +3,8 @@ import { captionedFamilies, testimonial } from "@/data/families";
 import { objectPosition } from "@/lib/puppies";
 import { Button } from "@/components/ui/Button";
 import { Teddy } from "@/components/ui/Teddy";
+import { Reveal } from "@/components/motion/Reveal";
+import { ScrollSun } from "@/components/motion/ScrollSun";
 
 const TILTS = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "rotate-1", "-rotate-2", "rotate-2", "-rotate-3"];
 const TAPE = ["bg-white/50", "bg-pink-200/70", "bg-amber-100/70", "bg-white/40"];
@@ -13,7 +15,7 @@ export function Dusk() {
     <section data-scene="dusk" className="tp-scene tp-scene--dusk overflow-hidden pt-16 md:pt-24" aria-labelledby="dusk-title">
       {/* sunset skyline */}
       <div aria-hidden="true" className="relative h-32 md:h-44">
-        <div className="absolute right-[24%] bottom-2 size-28 rounded-full bg-[#ffd27a] shadow-[0_0_80px_30px_rgb(255_210_122/0.35)] md:size-40" />
+        <ScrollSun className="absolute right-[24%] bottom-2" />
         <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-full w-full">
           <path
             d="M0 160V118h40v-12h40v-30h30v30h50V92h40v26h60V70h50v-20h40v20h40v40h70V30h60v80h50V60h30V40h12V0h12v40h12v20h40v58h60V82h30v-20h40v56h70V90h40v20h40v-36h60v60h60V96h50v20h40v44Z"
@@ -24,7 +26,7 @@ export function Dusk() {
       </div>
 
       <div className="container-tp grid items-end gap-10 pt-10 md:grid-cols-2">
-        <div>
+        <Reveal>
           <h2 id="dusk-title" className="font-plush text-5xl font-black md:text-7xl">
             Happy families &amp; puppies
           </h2>
@@ -32,7 +34,8 @@ export function Dusk() {
             We are truly honored to see our puppies become cherished members of loving families. These heartwarming
             moments have been shared by our valued clients who welcomed a Teddy Pup into their homes and hearts.
           </p>
-        </div>
+        </Reveal>
+        <Reveal delay={0.15}>
         <figure className="relative ml-auto max-w-lg rotate-1 rounded-[1.5rem] border-[3px] border-cocoa bg-milk p-6 text-cocoa shadow-[6px_8px_0_0_rgb(42_23_14/0.4)]">
           <blockquote className="font-serif text-lg leading-relaxed">&ldquo;{testimonial.quote}&rdquo;</blockquote>
           <figcaption className="mt-4 font-hand text-rust">
@@ -40,6 +43,7 @@ export function Dusk() {
           </figcaption>
           <span aria-hidden="true" className="absolute -bottom-3 left-10 size-5 rotate-45 border-r-[3px] border-b-[3px] border-cocoa bg-milk" />
         </figure>
+        </Reveal>
       </div>
 
       {/* the wall */}
@@ -48,6 +52,7 @@ export function Dusk() {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
             {captionedFamilies.map((f, i) => (
               <li key={f.src} className={`${TILTS[i % TILTS.length]} relative`}>
+                <Reveal delay={(i % 4) * 0.08}>
                 <span
                   aria-hidden="true"
                   className={`absolute -top-3 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-3 ${TAPE[i % TAPE.length]}`}
@@ -65,6 +70,7 @@ export function Dusk() {
                   </div>
                   <figcaption className="mt-2 text-center font-hand text-sm">{f.caption}</figcaption>
                 </figure>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -78,7 +84,7 @@ export function Dusk() {
             <div aria-hidden="true" className="absolute bottom-0 left-1/2 h-40 w-28 -translate-x-1/2 rounded-t-full border-[3px] border-cocoa bg-[#c96f30] p-1.5 md:h-48 md:w-32">
               <span className="block h-full rounded-t-full border-[3px] border-cocoa bg-[linear-gradient(90deg,#a3491c_49%,#2a170e_49%_51%,#a3491c_51%)]" />
             </div>
-            <div data-pup-stop data-pose="sit" className="absolute bottom-0 left-[58%] hidden w-28 md:block">
+            <div data-pup-stop data-say="so many friends!" data-pose="sit" className="absolute bottom-0 left-[58%] hidden w-28 md:block">
               <Teddy pose="sit" />
             </div>
             <Button href="/happy-families" className="mb-6">

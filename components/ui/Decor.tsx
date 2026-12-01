@@ -104,8 +104,8 @@ export function Sparkles({ className = "" }: { className?: string }) {
       {pts.map(([x, y, s], i) => (
         <SparkleIcon
           key={i}
-          className="absolute text-moon/70"
-          style={{ left: `${x}%`, top: `${y}%`, width: s, height: s }}
+          className="tp-twinkle absolute text-moon/70"
+          style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, animationDelay: `${(i * 0.55) % 3}s` }}
         />
       ))}
     </div>

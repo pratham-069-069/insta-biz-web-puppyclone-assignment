@@ -1,5 +1,6 @@
 import { ChatIcon, GlobeIcon, PlaneIcon, PulseHeartIcon } from "@/components/ui/Icons";
 import { Teddy } from "@/components/ui/Teddy";
+import { InView, Reveal } from "@/components/motion/Reveal";
 
 const STAMPS = [
   {
@@ -45,19 +46,23 @@ export function Passport() {
           <div className="grid overflow-hidden rounded-[1.6rem] border-[3px] border-cocoa md:grid-cols-2">
             <div className="tp-passport-page relative min-h-72 border-b-[3px] border-cocoa p-8 md:border-r-[3px] md:border-b-0 md:p-12">
               <p className="font-hand text-lg text-rust">puppy passport</p>
-              <h2 id="passport-title" className="mt-3 max-w-sm font-plush text-5xl font-black md:text-6xl">
-                Why families trust TeddyPups
-              </h2>
-              <div data-pup-stop data-pose="sit" className="absolute right-6 bottom-4 hidden w-32 md:block">
-                <p className="tag-hand mb-1 ml-4 inline-block">ooh, photos!</p>
+              <Reveal>
+                <h2 id="passport-title" className="mt-3 max-w-sm font-plush text-5xl font-black md:text-6xl">
+                  Why families trust TeddyPups
+                </h2>
+              </Reveal>
+              <div data-pup-stop data-say="ooh, a passport!" data-pose="sit" className="absolute right-6 bottom-4 hidden w-32 md:block">
+                
                 <Teddy pose="sit" />
               </div>
             </div>
-            <ul className="tp-passport-page grid gap-x-6 gap-y-10 p-8 sm:grid-cols-2 md:p-10">
-              {STAMPS.map(({ title, body, Icon, shape, tone, rot }) => (
+            <InView className="tp-passport-page" amount={0.35}>
+            <ul className="grid gap-x-6 gap-y-10 p-8 sm:grid-cols-2 md:p-10">
+              {STAMPS.map(({ title, body, Icon, shape, tone, rot }, i) => (
                 <li key={title} className="flex flex-col items-center text-center">
                   <div
-                    className={`grid w-36 place-items-center px-3 opacity-90 mix-blend-multiply ${shape} ${tone} ${rot}`}
+                    className={`tp-stamp grid w-36 place-items-center px-3 mix-blend-multiply ${shape} ${tone} ${rot}`}
+                    style={{ "--delay": `${0.15 + i * 0.35}s` } as React.CSSProperties}
                   >
                     <span className="flex flex-col items-center gap-1">
                       <Icon className="size-7" />
@@ -68,6 +73,7 @@ export function Passport() {
                 </li>
               ))}
             </ul>
+            </InView>
           </div>
         </div>
       </div>

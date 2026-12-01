@@ -37,7 +37,7 @@ export function PuppyCard({ puppy: p, index = 0 }: { puppy: Puppy; index?: numbe
               style={{ objectPosition: objectPosition(p.cover.focal), backgroundColor: p.cover.color }}
             />
           </span>
-          <span className="tag-hand absolute top-[4%] right-[-2%] rotate-6">
+          <span className="tag-hand tp-swing absolute top-[4%] right-[-2%] rotate-6">
             {gone ? "gone home ♥" : "Available"}
           </span>
           {hasVideo(p) && (

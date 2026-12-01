@@ -11,6 +11,7 @@ import { EnquiryForm } from "@/components/puppies/EnquiryForm";
 import { FooterWave, NumberBadge } from "@/components/ui/Decor";
 import { CheckIcon, PawIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Teddy } from "@/components/ui/Teddy";
+import { Reveal } from "@/components/motion/Reveal";
 import type { Puppy } from "@/data/types";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -122,7 +123,7 @@ export default async function PuppyPage({ params }: Props) {
 
             <div className="space-y-8 lg:col-span-5 lg:pt-10">
               <section className="card-ink relative p-6 md:p-8" aria-labelledby="pup-name">
-                <div data-pup-stop className="absolute -top-10 right-6 w-16" aria-hidden="true">
+                <div data-pup-stop="static" className="absolute -top-10 right-6 w-16" aria-hidden="true">
                   <Teddy pose="peek" />
                 </div>
                 <span
@@ -182,7 +183,7 @@ export default async function PuppyPage({ params }: Props) {
               </h2>
               <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 {way.steps.map(([t, b], i) => (
-                  <li key={t}>
+                  <Reveal as="li" key={t} delay={i * 0.1}>
                     <div className="flex items-center gap-3">
                       <span className="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-milk font-plush text-xl font-black">
                         {i + 1}
@@ -193,7 +194,7 @@ export default async function PuppyPage({ params }: Props) {
                     </div>
                     <h3 className="mt-4 font-plush text-xl font-black">{t}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-cocoa-soft">{b}</p>
-                  </li>
+                  </Reveal>
                 ))}
               </ol>
             </section>

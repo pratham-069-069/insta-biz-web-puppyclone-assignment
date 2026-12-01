@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { FooterWave } from "@/components/ui/Decor";
 import { HeartIcon } from "@/components/ui/Icons";
 import { Teddy } from "@/components/ui/Teddy";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Gone home",
@@ -42,8 +43,8 @@ export default function GoneHomePage() {
           </div>
 
           <ul className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {goneHomePuppies.map((p) => (
-              <li key={p.slug}>
+            {goneHomePuppies.map((p, i) => (
+              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.07}>
                 <Link
                   href={`/puppies/${p.slug}`}
                   className="group flex items-stretch transition-transform duration-300 hover:-translate-y-1 hover:-rotate-1"
@@ -77,7 +78,7 @@ export default function GoneHomePage() {
                     <span className="rotate-90 font-plush text-sm font-black whitespace-nowrap">admit one</span>
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

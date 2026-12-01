@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { FooterWave, Skyline } from "@/components/ui/Decor";
 import { ChatIcon, HeartIcon, PlaneIcon } from "@/components/ui/Icons";
 import { Teddy } from "@/components/ui/Teddy";
+import { PlanePath } from "@/components/motion/PlanePath";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -87,7 +89,7 @@ export default function HowItWorksPage() {
             </h2>
             <ul className="mt-12 grid gap-10 md:grid-cols-3">
               {PROMISE.map(([t, b], i) => (
-                <li key={t} className="text-center">
+                <Reveal as="li" delay={i * 0.12} key={t} className="text-center">
                   <div
                     className={`mx-auto grid size-36 place-items-center rounded-full border-[3px] border-double px-4 ${
                       ["border-[#b8582c] text-[#b8582c] -rotate-6", "border-[#2f7a55] text-[#2f7a55] rotate-3", "border-[#6b4a36] text-[#6b4a36] -rotate-3"][i]
@@ -96,7 +98,7 @@ export default function HowItWorksPage() {
                     <h3 className="font-plush text-lg leading-tight font-black">{t}</h3>
                   </div>
                   <p className="mx-auto mt-4 max-w-60 text-sm leading-relaxed text-cocoa-soft">{b}</p>
-                </li>
+                </Reveal>
               ))}
             </ul>
           </div>
@@ -123,13 +125,14 @@ export default function HowItWorksPage() {
             </div>
             <div className="relative h-64">
               <Skyline className="absolute inset-x-0 bottom-0 h-48 w-full" />
-              <svg viewBox="0 0 520 260" className="absolute inset-0 h-full w-full" aria-hidden="true">
-                <path d="M20 200C120 20 380 10 500 120" fill="none" stroke="#a3491c" strokeWidth="3" strokeDasharray="4 9" strokeLinecap="round" />
-                <circle cx="20" cy="200" r="7" fill="#a3491c" />
-                <circle cx="500" cy="120" r="7" fill="#a3491c" />
-                <text x="4" y="230" fontSize="16" className="font-hand" fill="#2a170e">Korea</text>
-                <text x="470" y="150" fontSize="16" className="font-hand" fill="#2a170e">Dubai</text>
-              </svg>
+              <PlanePath
+                className="absolute inset-0 h-full w-full overflow-visible"
+                viewBox="0 0 520 260"
+                d="M30 200C120 20 380 10 490 120"
+                from={{ x: 30, y: 200, label: "Korea" }}
+                to={{ x: 490, y: 120, label: "Dubai" }}
+                duration={7}
+              />
             </div>
           </div>
         </section>
@@ -147,14 +150,14 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <ul className="space-y-8">
-              {WHY.map(({ Icon, title, body }) => (
-                <li key={title} className="flex gap-4">
+              {WHY.map(({ Icon, title, body }, i) => (
+                <Reveal as="li" delay={i * 0.1} key={title} className="flex gap-4">
                   <Icon className="mt-1 size-8 shrink-0 text-rust" />
                   <div>
                     <h3 className="font-plush text-2xl font-black">{title}</h3>
                     <p className="mt-1.5 leading-relaxed text-cocoa-soft">{body}</p>
                   </div>
-                </li>
+                </Reveal>
               ))}
             </ul>
           </div>

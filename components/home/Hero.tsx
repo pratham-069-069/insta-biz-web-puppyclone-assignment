@@ -56,8 +56,9 @@ export function Hero() {
       <div className="relative mt-14 md:mt-20">
         <div className="mx-auto flex max-w-[90rem] items-end justify-between gap-2 px-1 md:gap-4 md:px-12">
           <ArchGroup items={left} />
-          <div data-pup-stop data-pose="peek" className="relative z-10 w-28 shrink-0 translate-y-3 sm:w-36 md:w-48">
-            <Teddy pose="peek" label="Teddy, the TeddyPups puppy, peeking over the quilt" />
+          <div data-pup-stop="static" data-pose="peek" className="relative z-10 w-28 shrink-0 translate-y-3 overflow-hidden sm:w-36 md:w-48">
+            <p className="tag-hand absolute top-0 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap tp-peek-say">peekaboo!</p>
+            <Teddy pose="peek" className="tp-peek mt-7" label="Teddy, the TeddyPups puppy, peeking over the quilt" />
           </div>
           <ArchGroup items={right} />
         </div>

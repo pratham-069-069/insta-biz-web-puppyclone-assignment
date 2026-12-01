@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-night text-milk">
       <Sparkles />
       {/* moon */}
-      <div aria-hidden="true" className="absolute top-14 right-[10%] size-14 rounded-full shadow-[inset_-14px_6px_0_0_#ffe3a8] md:size-16" />
+      <div aria-hidden="true" className="tp-float absolute top-14 right-[10%] size-14 rounded-full shadow-[inset_-14px_6px_0_0_#ffe3a8] md:size-16" />
       <div className="container-tp relative grid gap-12 pt-20 pb-14 md:grid-cols-12 md:pt-24">
         <div className="md:col-span-6">
           <p className="font-plush text-5xl font-bold text-moon md:text-6xl">Home, at last.</p>

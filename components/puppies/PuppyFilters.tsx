@@ -7,6 +7,7 @@ import { applyFilters, filtersToQuery, hasFilters, parseFilters, type PuppyFilte
 import { Chip } from "@/components/ui/Chip";
 import type { Puppy } from "@/data/types";
 import { PuppyCard } from "./PuppyCard";
+import { Reveal } from "@/components/motion/Reveal";
 
 /**
  * Filter chips + results. State lives in the URL (?origin=&breed=&sex=) so a
@@ -87,9 +88,9 @@ export function PuppyFiltersBoard({ puppies }: { puppies: Puppy[] }) {
       {results.length > 0 ? (
         <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {results.map((p, i) => (
-            <li key={p.slug}>
+            <Reveal as="li" key={p.slug} delay={(i % 4) * 0.06}>
               <PuppyCard puppy={p} index={i} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       ) : (

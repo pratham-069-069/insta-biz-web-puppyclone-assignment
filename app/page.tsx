@@ -6,6 +6,7 @@ import { Passport } from "@/components/home/Passport";
 import { Dusk } from "@/components/home/Dusk";
 import { Night } from "@/components/home/Night";
 import { HomeScene } from "@/components/home/HomeScene";
+import { Mascot } from "@/components/motion/Mascot";
 
 /**
  * The home page is one continuous day-to-night sky told in eight scenes.
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Dusk />
       <Night />
       <HomeScene />
+      <Mascot />
     </>
   );
 }
