@@ -52,7 +52,7 @@ export function Dusk() {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
             {captionedFamilies.map((f, i) => (
               <li key={f.src} className={`${TILTS[i % TILTS.length]} relative`}>
-                <Reveal delay={(i % 4) * 0.08}>
+                <Reveal once={false} delay={(i % 4) * 0.08}>
                 <span
                   aria-hidden="true"
                   className={`absolute -top-3 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-3 ${TAPE[i % TAPE.length]}`}

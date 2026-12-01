@@ -62,7 +62,7 @@ export function Passport() {
                 <li key={title} className="flex flex-col items-center text-center">
                   <div
                     className={`tp-stamp grid w-36 place-items-center px-3 mix-blend-multiply ${shape} ${tone} ${rot}`}
-                    style={{ "--delay": `${0.15 + i * 0.35}s` } as React.CSSProperties}
+                    style={{ "--i": i } as React.CSSProperties}
                   >
                     <span className="flex flex-col items-center gap-1">
                       <Icon className="size-7" />

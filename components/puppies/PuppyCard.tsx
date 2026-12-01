@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { hasVideo, metaParts, objectPosition } from "@/lib/puppies";
 import type { Puppy } from "@/data/types";
+import { HeartIcon, PawIcon, SparkleIcon } from "@/components/ui/Icons";
+
+const DOODLES = [SparkleIcon, HeartIcon, PawIcon];
+const DOODLE_POS = ["-left-[4%] top-[30%]", "-right-[6%] top-[46%]", "left-[2%] -top-[2%]", "-right-[2%] bottom-[8%]"];
 
 const BLOBS = ["#f6d9a6", "#d7e6f2", "#f8d6cf", "#e9dcc6"];
 
@@ -37,7 +41,16 @@ export function PuppyCard({ puppy: p, index = 0 }: { puppy: Puppy; index?: numbe
               style={{ objectPosition: objectPosition(p.cover.focal), backgroundColor: p.cover.color }}
             />
           </span>
-          <span className="tag-hand tp-swing absolute top-[4%] right-[-2%] rotate-6">
+          {(() => {
+            const Doodle = DOODLES[index % DOODLES.length];
+            return (
+              <Doodle
+                aria-hidden="true"
+                className={`tp-doodle absolute size-7 text-rust ${DOODLE_POS[index % DOODLE_POS.length]}`}
+              />
+            );
+          })()}
+          <span className="tag-hand tp-tag absolute top-[4%] right-[-2%] rotate-6">
             {gone ? "gone home ♥" : "Available"}
           </span>
           {hasVideo(p) && (

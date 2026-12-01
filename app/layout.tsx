@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppBar } from "@/components/layout/WhatsAppBar";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageCurtain } from "@/components/motion/PageCurtain";
+import { PawCursor } from "@/components/motion/PawCursor";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
           <WhatsAppBar />
           <PageCurtain />
+          <PawCursor />
         </SmoothScroll>
       </body>
     </html>

@@ -14,12 +14,15 @@ export function Reveal({
   y = 28,
   className,
   as = "div",
+  once = true,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
   as?: "div" | "li" | "span";
+  /** false: hides again when scrolled back above it (reversible). */
+  once?: boolean;
 }) {
   const Tag = motion[as];
   return (
@@ -27,7 +30,7 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once, margin: "0px 0px -12% 0px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
@@ -56,7 +59,7 @@ export function InView({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const inView = useInView(ref, { amount, once, margin: margin as any });
   return (
-    <div ref={ref} data-in={inView ? "true" : "false"} className={className}>
+    <div ref={ref} data-in={inView ? "true" : "false"} data-revealed={inView ? "true" : "false"} className={className}>
       {children}
     </div>
   );

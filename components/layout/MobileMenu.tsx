@@ -51,6 +51,7 @@ export function MobileMenu({
       />
       <div
         id="mobile-menu"
+        data-open={open ? "true" : "false"}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"

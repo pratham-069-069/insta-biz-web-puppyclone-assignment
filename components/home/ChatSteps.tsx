@@ -72,6 +72,8 @@ export function ChatSteps() {
 
   return (
     <div ref={wrap} className="relative mt-10 grid gap-14 lg:grid-cols-2 lg:gap-20">
+      {/* mascot stop for this scene (outside the sticky phone so it can be measured) */}
+      <span data-pup-stop data-say="ooh, photos!" aria-hidden="true" className="pointer-events-none absolute top-1/3 left-[46%] h-px w-px" />
       <ol className="space-y-10 lg:space-y-0">
         {STEPS.map((s, i) => {
           const on = !desktop || reduced || active === i;

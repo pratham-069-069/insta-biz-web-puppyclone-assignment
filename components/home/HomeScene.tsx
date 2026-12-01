@@ -44,7 +44,7 @@ export function HomeScene() {
                 {/* door leaf: swings open when the house comes into view */}
                 <span
                   aria-hidden="true"
-                  className="tp-door-leaf absolute -inset-[3px] rounded-t-full border-[3px] border-cocoa bg-[linear-gradient(90deg,#a3491c_49%,#7e3612_49%_51%,#a3491c_51%)]"
+                  className="tp-house-door absolute -inset-[3px] rounded-t-full border-[3px] border-cocoa bg-[linear-gradient(90deg,#a3491c_49%,#7e3612_49%_51%,#a3491c_51%)]"
                 >
                   <span className="absolute top-[22%] left-1/2 size-10 -translate-x-1/2 rounded-full border-[3px] border-cocoa bg-moon" />
                   <span className="absolute top-[58%] right-[12%] size-3 rounded-full border-2 border-cocoa bg-honey" />

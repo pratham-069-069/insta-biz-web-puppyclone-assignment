@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <section className="bg-[linear-gradient(#fffdf8,#fbe3b4)] py-16 md:py-24">
       <div className="container-tp flex flex-col items-center text-center">
-        <div className="relative w-full max-w-md -rotate-2 border-[3px] border-cocoa bg-milk p-8 shadow-[8px_10px_0_rgb(42_23_14/0.15)]">
+        <div className="tp-poster relative w-full max-w-md -rotate-2 border-[3px] border-cocoa bg-milk p-8 shadow-[8px_10px_0_rgb(42_23_14/0.15)]">
           <span aria-hidden="true" className="absolute -top-3 left-1/2 size-5 -translate-x-1/2 rounded-full border-2 border-cocoa bg-rust" />
           <p className="font-plush text-4xl font-black tracking-wide uppercase">Missing</p>
           <p className="mt-1 font-hand text-lg text-rust">have you seen this page?</p>

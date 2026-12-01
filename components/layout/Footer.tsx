@@ -15,7 +15,7 @@ export function Footer() {
         <div className="md:col-span-6">
           <p className="font-plush text-5xl font-bold text-moon md:text-6xl">Home, at last.</p>
           <p className="mt-5 max-w-md leading-relaxed text-milk/80">{site.about}</p>
-          <Teddy pose="basket" className="mt-10 w-40 md:w-52" label="Teddy, sitting snug in his basket" />
+          <Teddy pose="basket" className="teddy--alive mt-10 w-40 md:w-52" label="Teddy, sitting snug in his basket" />
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
           <p className="font-hand text-lg text-honey">Explore</p>

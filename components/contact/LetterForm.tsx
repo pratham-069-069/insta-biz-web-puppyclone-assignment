@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { PawIcon } from "@/components/ui/Icons";
+import { PostScene } from "./PostScene";
 
 const initial: EnquiryState = { status: "idle" };
 
@@ -30,15 +31,7 @@ export function LetterForm({
       </span>
 
       {state.status === "success" ? (
-        <div role="status" className="py-10">
-          <p className="font-hand text-3xl text-rust">Letter posted!</p>
-          <p className="mt-3 max-w-md text-cocoa-soft">
-            Thank you — our team will get back to you promptly. For the quickest reply, message us on WhatsApp.
-          </p>
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-6">
-            Message us on WhatsApp
-          </a>
-        </div>
+        <PostScene whatsappHref={whatsappHref} />
       ) : (
         <form action={action} noValidate>
           <input type="hidden" name="source" value="contact" />

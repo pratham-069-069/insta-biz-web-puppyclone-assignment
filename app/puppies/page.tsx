@@ -75,7 +75,7 @@ export default function PuppiesPage() {
                       style={{ objectPosition: objectPosition(p.cover.focal) }}
                     />
                   </span>
-                  <span className="tag-hand relative -mt-3 inline-block text-xs text-rust">gone home ♥</span>
+                  <span className="tag-hand tp-gone-stamp relative -mt-3 inline-block -rotate-6 text-xs text-rust">gone home ♥</span>
                   <span className="mt-1 block font-plush text-lg font-black">{p.displayName}</span>
                 </Link>
               </li>
