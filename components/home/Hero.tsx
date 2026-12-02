@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { getPuppy, objectPosition } from "@/lib/puppies";
+import { getPuppy } from "@/lib/puppies";
+import { HeroLineup, type LineupCard } from "./HeroLineup";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { Scallops } from "@/components/ui/Decor";
@@ -16,7 +16,8 @@ const ARCHES: [string, number, number, boolean][] = [
 ];
 
 export function Hero() {
-  const arches = ARCHES.map(([slug, w, h, hideSm]) => ({ p: getPuppy(slug)!, w, h, hideSm }));
+  const tilts = [-5, 3, -2, 2, -3, 5];
+  const arches: LineupCard[] = ARCHES.map(([slug, w, h, hideSm], i) => ({ p: getPuppy(slug)!, w, h, hideSm, tilt: tilts[i] }));
   const left = arches.slice(0, 3);
   const right = arches.slice(3);
 
@@ -52,60 +53,23 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Puppies peeking over the blanket. Phase 2: mascot walks in from [data-pup-stop]. */}
+      {/* Puppies peeking over the blanket. Teddy (the walking mascot) starts here in his peek pose. */}
       <div className="relative mt-14 md:mt-20">
-        <div className="mx-auto flex max-w-[90rem] items-end justify-between gap-2 px-1 md:gap-4 md:px-12">
-          <ArchGroup items={left} offset={0} />
-          <div data-pup-stop="static" data-pose="peek" className="relative z-10 w-28 shrink-0 translate-y-3 overflow-hidden sm:w-36 md:w-48">
-            <p className="tag-hand absolute top-0 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap tp-peek-say">peekaboo!</p>
+        <HeroLineup left={left} right={right}>
+          <div
+            data-pup-stop
+            data-act="peek"
+            data-say="peekaboo!"
+            className="relative z-10 w-28 shrink-0 translate-y-3 overflow-hidden sm:w-36 md:w-48"
+          >
+            <p className="tag-hand absolute top-0 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">peekaboo!</p>
             <Teddy pose="peek" className="tp-peek mt-7" label="Teddy, the TeddyPups puppy, peeking over the quilt" />
           </div>
-          <ArchGroup items={right} offset={3} />
-        </div>
-        <p
-          aria-hidden="true"
-          className="tag-hand absolute top-0 left-[28%] hidden -rotate-3 md:block"
-        >
-          {getPuppy("korean-teacup-pomeranian-male")!.breed}
-        </p>
+        </HeroLineup>
         <div className="tp-quilt relative -mt-6 h-24 md:h-36">
           <Scallops className="absolute -top-4 left-0 block" fill="#fdeed2" />
         </div>
       </div>
     </section>
-  );
-}
-
-function ArchGroup({
-  items,
-  offset,
-}: {
-  items: { p: NonNullable<ReturnType<typeof getPuppy>>; w: number; h: number; hideSm: boolean }[];
-  offset: number;
-}) {
-  return (
-    <ul className="flex flex-1 items-end justify-around gap-1 md:gap-3">
-      {items.map(({ p, w, h, hideSm }, i) => (
-        <li
-          key={p.slug}
-          className={`tp-pop relative overflow-hidden rounded-t-full border-[3px] border-b-0 border-cocoa bg-honey-soft transition-transform duration-300 hover:-translate-y-2 ${hideSm ? "hidden sm:block" : ""}`}
-          style={{
-            width: `clamp(4rem, ${w}vw, ${w}rem)`,
-            height: `clamp(4.5rem, ${h + 2}vw, ${h}rem)`,
-            animationDelay: `${0.5 + (offset + i) * 0.09}s`,
-          }}
-        >
-          <Image
-            src={p.cover.src}
-            alt={p.cover.alt}
-            fill
-            sizes="(min-width: 768px) 170px, 90px"
-            className="object-cover"
-            style={{ objectPosition: objectPosition(p.cover.focal), backgroundColor: p.cover.color }}
-            priority
-          />
-        </li>
-      ))}
-    </ul>
   );
 }

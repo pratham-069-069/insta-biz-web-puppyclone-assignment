@@ -12,7 +12,7 @@ interface Anchor {
   act?: string;
 }
 
-type Mode = "walk" | "sit";
+type Mode = "peek" | "walk" | "sit";
 
 /**
  * Teddy walks along a "ground line" near the bottom of the screen for the whole
@@ -34,11 +34,12 @@ export function Mascot() {
   const x = useSpring(rawX, { stiffness: 80, damping: 17, mass: 0.7 });
   const y = useSpring(rawY, { stiffness: 110, damping: 18, mass: 0.6 });
   const w = useMotionValue(136);
+  const hBox = useMotionValue(136);
   const [walking, setWalking] = useState(false);
   const [facing, setFacing] = useState<1 | -1>(1);
   const [say, setSay] = useState<string | undefined>();
   const [visible, setVisible] = useState(false);
-  const [mode, setMode] = useState<Mode>("walk");
+  const [mode, setMode] = useState<Mode>("peek");
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -99,6 +100,19 @@ export function Mascot() {
           };
         })
         .sort((a, b) => a.y - b.y);
+      // Walk into and out of the pinned hallway along the floor (virtual stops).
+      const pin = document.querySelector<HTMLElement>("[data-pin-range]");
+      if (pin) {
+        const r = pin.getBoundingClientRect();
+        const top = r.top + window.scrollY;
+        const hallX = Math.max(window.innerWidth * 0.13, 140);
+        const vh = window.innerHeight;
+        anchors.current.push(
+          { el: pin, x: hallX, y: top + vh * 0.62 },
+          { el: pin, x: hallX, y: top + r.height - vh + vh * 0.62 },
+        );
+        anchors.current.sort((a, b) => a.y - b.y);
+      }
     };
 
     const walkFor = (ms: number) => {
@@ -107,11 +121,24 @@ export function Mascot() {
       stopTimer = window.setTimeout(() => setWalking(false), ms);
     };
 
-    const sitIn = (on: boolean) => {
-      if (sitting === on) return;
-      sitting = on;
-      setMode(on ? "sit" : "walk");
-      w.set(on ? 0 : size);
+    let current: Mode = "peek";
+    const setPose = (m: Mode) => {
+      if (current === m) return;
+      current = m;
+      sitting = m === "sit";
+      setMode(m);
+    };
+    const sitIn = (on: boolean) => setPose(on ? "sit" : "walk");
+    /** Snap the actor onto a stop element (peek / basket poses use its exact box). */
+    const snapTo = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      x.jump(r.left);
+      y.jump(r.top);
+      rawX.set(r.left);
+      rawY.set(r.top);
+      w.set(r.width);
+      hBox.set(r.height);
+      return r;
     };
 
     const update = () => {
@@ -142,15 +169,41 @@ export function Mascot() {
 
       const a = anchors.current;
       if (!a.length) return;
+
+      // Hero: Teddy peeks from behind the blanket until the hero scrolls away,
+      // then hops out of the peek and walks. Scrolling back sinks him into it.
+      const peekStop = a.find((p) => p.act === "peek");
+      if (peekStop) {
+        if (sy < vh * 0.29) {
+          setPose("peek");
+          snapTo(peekStop.el);
+          setSay(undefined);
+          setVisible(true);
+          return;
+        }
+        if (current === "peek") {
+          const r = peekStop.el.getBoundingClientRect();
+          setPose("walk");
+          // Start the walk from where he was peeking, popping up out of the blanket.
+          x.jump(r.left + r.width / 2 - size / 2);
+          y.jump(r.top - size * 0.35);
+          setFacing(-1);
+        }
+      }
       const focus = sy + vh * 0.62;
       let px: number;
       let py = groundTop();
       let near: Anchor | undefined;
       const i = a.findIndex((p) => p.y > focus) - 1;
       const last = a[a.length - 1];
+      const liveX = (p: Anchor) => {
+        if (p.act !== "peek") return p.x;
+        const r = p.el.getBoundingClientRect();
+        return r.left + r.width / 2;
+      };
       if (i === -1) {
-        px = a[0].x;
-        near = a[0];
+        px = liveX(a[0]);
+        near = a[0].act === "peek" ? undefined : a[0];
       } else if (i < -1 || i >= a.length - 1) {
         px = last.x;
         near = last;
@@ -158,29 +211,33 @@ export function Mascot() {
         const A = a[i];
         const B = a[i + 1];
         const t = (focus - A.y) / (B.y - A.y);
+        // Leaving the hero, travel from the live peek spot (it moves with the page).
+        const ax = liveX(A);
         const k = Math.min(1, Math.max(0, (t - 0.3) / 0.45));
         const e = k * k * (3 - 2 * k);
-        px = A.x + (B.x - A.x) * e;
-        near = e < 0.04 ? A : e > 0.96 ? B : undefined;
+        px = ax + (B.x - ax) * e;
+        near = e < 0.04 && A.act !== "peek" ? A : e > 0.96 ? B : undefined;
+        // Hop up from the blanket and come down to the ground line as he leaves the hero.
+        if (A.act === "peek") {
+          const r = A.el.getBoundingClientRect();
+          const start = r.top - size * 0.35;
+          const k2 = Math.min(1, Math.max(0, t / 0.35));
+          py = start + (py - start) * k2;
+        }
         // Heading for the basket: climb from the ground line up to its rim.
         if (B.act === "basket") {
           const r = B.el.getBoundingClientRect();
           const rim = r.top + r.height * 0.18 - size * 0.62;
           const lift = Math.min(1, Math.max(0, (e - 0.55) / 0.45));
           py = py + (rim - py) * lift;
-          px = A.x + (r.left + r.width / 2 - A.x) * e;
+          px = ax + (r.left + r.width / 2 - ax) * e;
         }
       }
 
       if (near?.act === "basket") {
-        // Arrived: settle into the basket (exactly over the footer's basket).
-        const r = near.el.getBoundingClientRect();
+        // Arrived: settle into the basket (exactly over the footer basket).
         sitIn(true);
-        x.jump(r.left);
-        y.jump(r.top);
-        rawX.set(r.left);
-        rawY.set(r.top);
-        w.set(r.width);
+        snapTo(near.el);
         setSay(undefined);
         setVisible(true);
         return;
@@ -192,7 +249,7 @@ export function Mascot() {
       }
       rawX.set(px - size / 2);
       rawY.set(py);
-      setVisible(sy > vh * 0.35);
+      setVisible(true);
       setSay(near?.say);
     };
 
@@ -238,11 +295,12 @@ export function Mascot() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
     };
-  }, [enabled, small, rawX, rawY, x, y, w]);
+  }, [enabled, small, rawX, rawY, x, y, w, hBox]);
 
   if (!enabled) return null;
   const size = small ? 92 : 136;
   const sit = mode === "sit";
+  const peek = mode === "peek";
 
   return (
     <motion.div
@@ -251,13 +309,18 @@ export function Mascot() {
       style={{
         x,
         y,
-        width: sit ? w : size,
-        height: sit ? undefined : size,
+        width: sit || peek ? w : size,
+        height: peek ? hBox : sit ? undefined : size,
         opacity: visible ? 1 : 0,
         transition: "opacity .35s",
       }}
     >
-      {sit ? (
+      {peek ? (
+        <div key="peek" className="relative h-full w-full overflow-hidden">
+          <p className="tag-hand absolute top-0 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">peekaboo!</p>
+          <Teddy pose="peek" className="tp-peek mt-7 block w-full" />
+        </div>
+      ) : sit ? (
         <div key="sit" className="tp-settle">
           <Teddy pose="basket" className="teddy--alive block w-full" />
           <span className="tp-zzz absolute -top-4 right-2 font-hand text-lg text-honey">z</span>
@@ -267,7 +330,7 @@ export function Mascot() {
           <Teddy pose="sit" className="h-full w-full" />
         </div>
       )}
-      {say && !walking && !sit && (
+      {say && !walking && !sit && !peek && (
         <motion.p
           key={say}
           initial={{ opacity: 0, y: 6, scale: 0.9 }}
