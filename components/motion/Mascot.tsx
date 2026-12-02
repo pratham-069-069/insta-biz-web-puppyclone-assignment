@@ -1,25 +1,15 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Teddy } from "@/components/ui/Teddy";
-
-/** A place Teddy walks to. His paws are planted on the bottom centre of `el`. */
-interface Stop {
-  el: HTMLElement;
-  /** Document y used to decide when we are "at" this stop while scrolling. */
-  y: number;
-  /** Fixed x for virtual stops (hallway); otherwise the element's centre. */
-  x?: number;
-  say?: string;
-  act?: string; // "peek" | "basket"
-  pose?: string; // "sitdown"
-  floor?: boolean; // paws on the element's TOP edge (the hallway floorboards)
-}
+import { PUP_PATH } from "@/data/pup-path";
 
 type Mode = "peek" | "walk" | "sitdown" | "basket" | "corner";
 
-const FEET = 0.865; // paws sit this far down the 240x230 artwork
+const SCENES = ["hero", "meet", "paths", "chat", "passport", "dusk", "night", "home"];
+const ART_RATIO = 230 / 240; // height / width of the standing artwork
+const FEET = 0.865; // paws sit this far down the standing artwork
 const TRICKS: { name: string; say: string }[] = [
   { name: "woof", say: "woof woof!" },
   { name: "spin", say: "wheee!" },
@@ -30,33 +20,47 @@ const TRICKS: { name: string; say: string }[] = [
   { name: "sneeze", say: "achoo!" },
   { name: "bow", say: "play with me!" },
 ];
+const SAYS: Record<number, string> = { 2: "this way!", 3: "ooh, photos!", 4: "ooh, a passport!", 5: "so many friends!", 6: "hmm?", 7: "coming?" };
+
+/** Linear interpolation of the measured path at scene coordinate u. */
+function sample(u: number) {
+  const P = PUP_PATH;
+  if (u <= P[0][0]) return P[0];
+  for (let i = 1; i < P.length; i++) {
+    if (u <= P[i][0]) {
+      const a = P[i - 1];
+      const b = P[i];
+      const t = (u - a[0]) / (b[0] - a[0] || 1);
+      return [u, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t, t < 0.5 ? a[4] : b[4], t < 0.5 ? a[5] : b[5], t < 0.5 ? a[6] : b[6]] as const;
+    }
+  }
+  return P[P.length - 1];
+}
 
 /**
  * Teddy, the walking mascot on the home page.
  *
- * Every scene marks a stop with [data-pup-stop]. Teddy's paws are planted on
- * the stop (so he rides along with the page while "holding" there), and
- * between stops he walks along the line from one stop's paws to the next, so
- * he always stands on something. Everything is derived from the scroll
- * position, so scrolling up replays the same path backwards.
- * - Hero: he starts peeking over the blanket; after ~1/3 of a screen he hops
- *   out and walks.
- * - Hallway ([data-pin-range]): walks on the spot on the floorboards.
- * - Passport stop (data-pose="sitdown"): sits down on the page.
- * - Footer basket (data-act="basket"): climbs in and settles.
- * - Click him for a trick; hover his face and he squints happily.
- * - Phones: he peeks in from the bottom-left corner, looking at you.
+ * His position follows a path measured from the reference design: for every
+ * scene, where he stands on screen (x as a share of the width, paws as a share
+ * of the height), how big he is, and when he holds still or sits. The current
+ * scroll position is turned into a scene coordinate (scene index + progress,
+ * using the middle of the screen), and the path is read at that point. It is
+ * a pure function of scroll, so scrolling up retraces it exactly, and there is
+ * no spring lag (Lenis already smooths the scroll itself).
+ * - Hero: peeks over the blanket, then hops out and walks.
+ * - Hallway: walks on the spot while the doors slide past.
+ * - Sits at the signpost, the chat phone and the passport, like the reference.
+ * - Footer: climbs into the basket.
+ * - Click for a trick; hover his face and he squints happily.
+ * - Phones: peeks in from the bottom-left corner, looking at you.
  * Reduced motion: not rendered (each scene keeps its static Teddy).
  */
 export function Mascot() {
   const reduced = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [small, setSmall] = useState(false);
-  const stops = useRef<Stop[]>([]);
-  const rawX = useMotionValue(-400);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 260, damping: 32, mass: 0.6 });
-  const y = useSpring(rawY, { stiffness: 260, damping: 32, mass: 0.6 });
+  const x = useMotionValue(-400);
+  const y = useMotionValue(0);
   const boxW = useMotionValue(136);
   const boxH = useMotionValue(136);
   const [mode, setMode] = useState<Mode>("peek");
@@ -87,15 +91,17 @@ export function Mascot() {
 
   useEffect(() => {
     if (!enabled) return;
-    const size = small ? 96 : 136;
-    const LEAVE = 0.33; // hero: leave the peek after a third of a screen
     let current: Mode = "peek";
+    let face: 1 | -1 = 1;
     let lastY = window.scrollY;
-    let lastFeetX: number | null = null;
+    let lastX: number | null = null;
     let printAt: number | null = null;
     let stopTimer = 0;
     let raf = 0;
-    let face: 1 | -1 = 1;
+    let tops: number[] = [];
+    let heights: number[] = [];
+    let peekEl: HTMLElement | null = null;
+    let basketEl: HTMLElement | null = null;
 
     const setPose = (m: Mode) => {
       if (current !== m) {
@@ -103,174 +109,122 @@ export function Mascot() {
         setMode(m);
       }
     };
-    const walkFor = (ms: number) => {
-      setWalking(true);
-      window.clearTimeout(stopTimer);
-      stopTimer = window.setTimeout(() => setWalking(false), ms);
-    };
     const turn = (d: 1 | -1) => {
       if (face !== d) {
         face = d;
         setFacing(d);
       }
     };
-    const box = (w: number, h: number) => {
-      boxW.set(w);
-      boxH.set(h);
-    };
-
-    const measure = () => {
-      const vh = window.innerHeight;
-      const maxFocus = document.documentElement.scrollHeight - vh * (1 - 0.62) - 24;
-      const list: Stop[] = [];
-      document
-        .querySelectorAll<HTMLElement>("[data-pup-stop]:not([data-pup-stop='static']):not([data-pup-stop='skip'])")
-        .forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const act = el.dataset.act;
-          // The hero peek "ends" exactly when he hops out of it.
-          const sy = act === "peek" ? vh * LEAVE + vh * 0.62 : Math.min(r.top + r.height / 2 + window.scrollY, maxFocus);
-          list.push({ el, y: sy, say: el.dataset.say, act, pose: el.dataset.pose });
-        });
-      // Walk onto / off the hallway floor (virtual stops at the pin's start and end).
-      const pin = document.querySelector<HTMLElement>("[data-pin-range]");
-      const floor = document.querySelector<HTMLElement>("[data-hall-floor]");
-      if (pin && floor) {
-        const r = pin.getBoundingClientRect();
-        const top = r.top + window.scrollY;
-        const hallX = Math.max(window.innerWidth * 0.13, 140);
-        list.push(
-          { el: floor, x: hallX, y: top + vh * 0.62, floor: true },
-          { el: floor, x: hallX, y: top + r.height - vh + vh * 0.62, floor: true },
-        );
-      }
-      stops.current = list.sort((a, b) => a.y - b.y);
-    };
-
-    /** Where this stop's paws are right now (viewport px). */
-    const feet = (s: Stop) => {
-      const r = s.el.getBoundingClientRect();
-      return { x: s.x ?? r.left + r.width / 2, y: s.floor ? r.top : r.bottom };
-    };
-
-    const place = (fx: number, fy: number) => {
-      rawX.set(fx - size / 2);
-      rawY.set(fy - size * FEET);
-      box(size, size);
+    const walkFor = (ms: number) => {
+      setWalking(true);
+      window.clearTimeout(stopTimer);
+      stopTimer = window.setTimeout(() => setWalking(false), ms);
     };
     const snap = (el: HTMLElement) => {
       const r = el.getBoundingClientRect();
-      x.jump(r.left);
-      y.jump(r.top);
-      rawX.set(r.left);
-      rawY.set(r.top);
-      box(r.width, r.height);
+      x.set(r.left);
+      y.set(r.top);
+      boxW.set(r.width);
+      boxH.set(r.height);
+    };
+
+    const measure = () => {
+      const els = SCENES.map((s) => document.querySelector<HTMLElement>(`[data-scene="${s}"]`));
+      const footer = document.querySelector<HTMLElement>("footer");
+      const all = [...els, footer].filter(Boolean) as HTMLElement[];
+      tops = all.map((el) => el.getBoundingClientRect().top + window.scrollY);
+      heights = all.map((el) => el.offsetHeight);
+      peekEl = document.querySelector<HTMLElement>('[data-pup-stop][data-act="peek"]');
+      basketEl = document.querySelector<HTMLElement>('[data-pup-stop][data-act="basket"]');
+    };
+
+    const sceneU = (sy: number, vh: number) => {
+      const line = sy + vh * 0.5;
+      let i = tops.length - 1;
+      for (let k = 0; k < tops.length - 1; k++) {
+        if (line < tops[k + 1]) {
+          i = k;
+          break;
+        }
+      }
+      return i + Math.max(0, (line - tops[i]) / (heights[i] || 1));
     };
 
     const update = () => {
       raf = 0;
+      if (!tops.length) return;
       const sy = window.scrollY;
       const vh = window.innerHeight;
+      const vw = window.innerWidth;
       const dir = Math.sign(sy - lastY);
       lastY = sy;
-      const list = stops.current;
-      if (!list.length) return;
-      const peek = list.find((s) => s.act === "peek");
-      const basket = list.find((s) => s.act === "basket");
 
-      // Hero peek (all sizes).
-      if (peek && sy < vh * LEAVE) {
+      // Hero: peek over the blanket while the hero is still in view (as long as the reference holds).
+      const uNow = sceneU(sy, vh);
+      if (peekEl && (sy < vh * 0.28 || sample(uNow)[6])) {
         setPose("peek");
-        snap(peek.el);
+        snap(peekEl);
         setSay(undefined);
-        lastFeetX = null;
+        lastX = null;
         return;
       }
 
-      // Phones: sit in the bottom-left corner looking at you, until the basket.
-      if (small) {
-        const atBasket = basket && basket.el.getBoundingClientRect().top < vh - 60;
-        if (atBasket && basket) {
+      // End of the page: settle in the footer basket.
+      if (basketEl) {
+        const br = basketEl.getBoundingClientRect();
+        const bottom = document.documentElement.scrollHeight - vh - sy;
+        if (br.top < vh - br.height * 0.6 && bottom < vh * 0.6) {
           setPose("basket");
-          snap(basket.el);
-        } else {
-          setPose("corner");
-          x.jump(-size * 0.12);
-          y.jump(vh - 84 - size * 0.78);
-          rawX.set(-size * 0.12);
-          rawY.set(vh - 84 - size * 0.78);
-          box(size, size * 0.8);
-        }
-        setSay(undefined);
-        return;
-      }
-
-      // Pinned hallway: walk on the spot on the floorboards.
-      const pin = document.querySelector<HTMLElement>("[data-pin-range]");
-      const floor = document.querySelector<HTMLElement>("[data-hall-floor]");
-      if (pin && floor) {
-        const r = pin.getBoundingClientRect();
-        if (r.top <= 1 && r.bottom >= vh - 1) {
-          setPose("walk");
-          place(Math.max(window.innerWidth * 0.13, 140), floor.getBoundingClientRect().top);
+          snap(basketEl);
           setSay(undefined);
-          if (dir) {
-            turn(dir > 0 ? 1 : -1);
-            walkFor(180);
-          }
-          lastFeetX = null;
+          lastX = null;
           return;
         }
       }
 
-      const focus = sy + vh * 0.62;
-      const i = list.findIndex((s) => s.y > focus) - 1;
-      let pos: { x: number; y: number };
-      let near: Stop | undefined;
-      if (i === -1) {
-        near = list[0];
-        pos = feet(near);
-      } else if (i < -1 || i >= list.length - 1) {
-        near = list[list.length - 1];
-        pos = feet(near);
-      } else {
-        const A = list[i];
-        const B = list[i + 1];
-        const t = Math.min(1, Math.max(0, (focus - A.y) / (B.y - A.y)));
-        // Hold at A for a moment, walk, then arrive a little early at B.
-        const k = Math.min(1, Math.max(0, (t - 0.22) / 0.62));
-        const e = k * k * (3 - 2 * k);
-        const a = feet(A);
-        const b = feet(B);
-        pos = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
-        near = e < 0.03 ? A : e > 0.97 ? B : undefined;
-      }
-
-      if (near?.act === "basket") {
-        setPose("basket");
-        snap(near.el);
+      // Phones: sit in the bottom-left corner looking at you.
+      if (small) {
+        const s = 96;
+        setPose("corner");
+        x.set(-s * 0.12);
+        y.set(vh - 84 - s * 0.78);
+        boxW.set(s);
+        boxH.set(s * 0.8);
         setSay(undefined);
-        lastFeetX = null;
         return;
       }
-      setPose(near?.pose === "sitdown" ? "sitdown" : "walk");
-      place(pos.x, pos.y);
-      setSay(near && near.act !== "peek" ? near.say : undefined);
 
-      // Walk cycle, facing (with a little hysteresis) and paw prints.
-      if (lastFeetX !== null) {
-        const dx = pos.x - lastFeetX;
-        if (Math.abs(dx) > 1.2) turn(dx > 0 ? 1 : -1);
-        if (Math.abs(dx) > 0.4 || (dir && !near)) walkFor(160);
+      const u = sceneU(sy, vh);
+      const [, fx, fy, width, hold, sit] = sample(u);
+      const w = width * 0.72; // the reference measures its whole 300x240 artboard; the pup fills ~72% of it
+      const h = w * ART_RATIO;
+      const cx = fx * vw;
+      const feetY = fy * vh;
+
+      setPose(sit ? "sitdown" : "walk");
+      x.set(cx - w / 2);
+      y.set(feetY - h * FEET);
+      boxW.set(w);
+      boxH.set(h);
+
+      const scene = Math.floor(u);
+      setSay(hold || sit ? SAYS[scene] : undefined);
+
+      // Facing + walk cycle: from horizontal movement, or the scroll direction while walking on the spot.
+      if (lastX !== null) {
+        const dx = cx - lastX;
+        if (Math.abs(dx) > 1.5) turn(dx > 0 ? 1 : -1);
+        else if (hold && scene === 1 && dir) turn(dir > 0 ? 1 : -1);
+        if (!sit && (Math.abs(dx) > 0.3 || (dir !== 0 && (!hold || scene === 1)))) walkFor(170);
       }
-      lastFeetX = pos.x;
-      if (printAt === null || Math.abs(pos.x - printAt) > size * 0.3) {
-        if (printAt !== null && !near) {
-          window.dispatchEvent(
-            new CustomEvent("tp:print", { detail: { x: pos.x, y: pos.y - 2, angle: face > 0 ? Math.PI / 2 : -Math.PI / 2 } }),
-          );
+      lastX = cx;
+
+      // Paw prints while actually moving across the screen.
+      if (printAt === null || Math.abs(cx - printAt) > w * 0.3) {
+        if (printAt !== null && !hold) {
+          window.dispatchEvent(new CustomEvent("tp:print", { detail: { x: cx, y: feetY - 2, angle: face > 0 ? Math.PI / 2 : -Math.PI / 2 } }));
         }
-        printAt = pos.x;
+        printAt = cx;
       }
     };
 
@@ -294,7 +248,7 @@ export function Mascot() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
     };
-  }, [enabled, small, rawX, rawY, x, y, boxW, boxH]);
+  }, [enabled, small, x, y, boxW, boxH]);
 
   if (!enabled) return null;
 
@@ -318,8 +272,8 @@ export function Mascot() {
         }`}
       >
         {mode === "peek" && (
-          <span className="block h-full w-full overflow-hidden">
-            <Teddy pose="peek" className="tp-peek mt-7 block w-full" />
+          <span className="block h-full w-full">
+            <Teddy pose="peek" className="tp-peek-rise block w-full" />
           </span>
         )}
         {mode === "basket" && (

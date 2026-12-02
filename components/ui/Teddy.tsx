@@ -31,16 +31,19 @@ function Fluff({ cx, cy, rx, ry, n, r, fill = FUR }: { cx: number; cy: number; r
   );
 }
 
-function Head({ cx, cy, s = 1 }: { cx: number; cy: number; s?: number }) {
+function Head({ cx, cy, s = 1, hug = false }: { cx: number; cy: number; s?: number; hug?: boolean }) {
+  // hug: ears tucked close against the face (round head silhouette for the peek).
+  const ex = hug ? 38 : 50;
+  const ey = hug ? 22 : 18;
   return (
     <g data-part="head" transform={`translate(${cx} ${cy}) scale(${s})`}>
       {/* ears: long floppy curls */}
       <g data-part="ear-l">
-        <ellipse cx="-50" cy="18" rx="20" ry="32" fill={FUR_DARK} stroke={INK} strokeWidth="4.5" />
+        <ellipse cx={-ex} cy={ey} rx={hug ? 15 : 20} ry={hug ? 26 : 32} fill={FUR_DARK} stroke={INK} strokeWidth="4.5" />
         <path d="M-58 4q6 6 0 12m6 6q6 6 0 12" stroke={INK} strokeWidth="2.4" fill="none" opacity=".35" strokeLinecap="round" />
       </g>
       <g data-part="ear-r">
-        <ellipse cx="50" cy="18" rx="20" ry="32" fill={FUR_DARK} stroke={INK} strokeWidth="4.5" />
+        <ellipse cx={ex} cy={ey} rx={hug ? 15 : 20} ry={hug ? 26 : 32} fill={FUR_DARK} stroke={INK} strokeWidth="4.5" />
         <path d="M58 4q-6 6 0 12m-6 6q-6 6 0 12" stroke={INK} strokeWidth="2.4" fill="none" opacity=".35" strokeLinecap="round" />
       </g>
       {/* fluffy head */}
@@ -95,12 +98,13 @@ export function Teddy({
 
   if (pose === "peek") {
     return (
-      <svg viewBox="0 0 200 190" className={cls} {...a11y}>
-        <Head cx={100} cy={96} s={1.25} />
+      <svg viewBox="0 0 200 170" overflow="visible" className={cls} {...a11y}>
+        <Head cx={100} cy={90} s={1.25} hug />
+        {/* both paws resting on the blanket rim */}
         <g data-part="paws">
-          <ellipse cx="62" cy="172" rx="22" ry="16" fill={FUR_LIGHT} stroke={INK} strokeWidth="5" />
-          <ellipse cx="138" cy="172" rx="22" ry="16" fill={FUR_LIGHT} stroke={INK} strokeWidth="5" />
-          <path d="M55 165v10M64 165v10M131 165v10M140 165v10" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="72" cy="158" rx="19" ry="12" fill={FUR_LIGHT} stroke={INK} strokeWidth="5" />
+          <ellipse cx="128" cy="158" rx="19" ry="12" fill={FUR_LIGHT} stroke={INK} strokeWidth="5" />
+          <path d="M66 152v9M74 152v9M122 152v9M130 152v9" stroke={INK} strokeWidth="3" strokeLinecap="round" />
         </g>
       </svg>
     );

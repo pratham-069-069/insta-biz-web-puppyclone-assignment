@@ -54,19 +54,15 @@ export function Hero() {
       </div>
 
       {/* Puppies peeking over the blanket. Teddy (the walking mascot) starts here in his peek pose. */}
-      <div className="relative mt-14 md:mt-20">
-        <HeroLineup left={left} right={right}>
-          <div
-            data-pup-stop
-            data-act="peek"
-            data-say="peekaboo!"
-            className="relative z-10 w-28 shrink-0 translate-y-3 overflow-hidden sm:w-36 md:w-48"
-          >
-            <p className="tag-hand absolute top-0 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">peekaboo!</p>
-            <Teddy pose="peek" className="tp-peek mt-7" label="Teddy, the TeddyPups puppy, peeking over the quilt" />
-          </div>
-        </HeroLineup>
-        <div className="tp-quilt relative -mt-6 h-24 md:h-36">
+      <div className="relative mt-10 md:mt-14">
+        <div className="relative h-[150px] md:h-[240px]">
+          <HeroLineup left={left} right={right}>
+            <div data-pup-stop data-act="peek" data-say="peekaboo!" className="tp-peek-stop">
+              <Teddy pose="peek" className="tp-peek-rise" label="Teddy, the TeddyPups puppy, peeking over the quilt" />
+            </div>
+          </HeroLineup>
+        </div>
+        <div className="tp-quilt relative z-20 h-24 md:h-36">
           <Scallops className="absolute -top-4 left-0 block" fill="#fdeed2" />
         </div>
       </div>
