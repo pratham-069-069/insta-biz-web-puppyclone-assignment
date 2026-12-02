@@ -380,7 +380,7 @@ html[data-paw="on"] :is(input:not([type="checkbox"], [type="radio"], [type="subm
 .teddy [data-part="tail"] { transform-origin: 100% 100%; animation: wag 0.9s ease-in-out infinite; }
 .teddy [data-part="eyes"] { transform-origin: center; animation: blink 4.5s infinite; }
 .teddy [data-part^="leg"] { transform-origin: 50% 0; }
-.tp-mascot { width: 100%; height: 100%; transition: transform 0.25s; }
+.tp-mascot { width: 100%; height: 100%; transition: transform 0.38s cubic-bezier(0.65, 0, 0.35, 1); }
 .tp-mascot.is-walking [data-part="leg-f1"],
 .tp-mascot.is-walking [data-part="leg-b2"] { animation: step-a 0.42s ease-in-out infinite; }
 .tp-mascot.is-walking [data-part="leg-f2"],
@@ -436,7 +436,7 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
 }
 
 .tp-stamp { opacity: 0.9; }
-.tp-house-door { transform-origin: left center; transform: perspective(1200px) rotateY(-102deg); backface-visibility: hidden; }
+.tp-house-door { transform-origin: left center; transform: perspective(1200px) rotateY(-102deg); }
 .tp-tag { transform-origin: 50% -6px; }
 
 @supports (animation-timeline: view()) {
@@ -448,7 +448,7 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
   .tp-house-door {
     animation: house-open linear both;
     animation-timeline: view();
-    animation-range: entry 80% cover 52%;
+    animation-range: entry 40% cover 38%;
   }
   .tp-tag {
     animation: tag-swing-once linear both;
@@ -571,7 +571,7 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
   65% { opacity: 1; scale: 1.04; }
   100% { opacity: 1; translate: 0 0; scale: 1; }
 }
-.tp-lineup__ghost { transition: translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i, 0) * 50ms); }
+.tp-lineup__ghost { transition: translate 0.9s cubic-bezier(0.34, 1.3, 0.64, 1); transition-delay: calc(var(--i, 0) * 80ms); }
 .tp-lineup[data-here="false"] .tp-lineup__ghost { translate: 0 58%; }
 .tp-lineup__photo { transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .tp-lineup__pup:is(:hover, :focus-visible) .tp-lineup__photo { translate: 0 -12%; }
@@ -602,3 +602,48 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
 @media (prefers-reduced-motion: reduce) {
   .tp-sketch-photo { animation: none !important; }
 }
+
+/* ---------- Phase 8: Teddy's personality ---------- */
+/* Hover his face: happy squint. */
+.tp-pet:hover [data-part="eyes"], .tp-pet:focus-visible [data-part="eyes"] { opacity: 0; }
+.tp-pet:hover [data-part="eyes-happy"], .tp-pet:focus-visible [data-part="eyes-happy"] { opacity: 1; }
+.tp-pet { cursor: inherit; -webkit-tap-highlight-color: transparent; }
+/* Grounded walk: the shadow stays on the floor and squashes as the body bobs up. */
+@keyframes shadow-bob { 0%, 100% { scale: 1 1; opacity: 0.16; } 50% { scale: 0.86 1; opacity: 0.11; } }
+.tp-mascot.is-walking [data-part="shadow"] { transform-box: fill-box; transform-origin: center; animation: shadow-bob 0.42s ease-in-out infinite; }
+/* Sitting down (passport). */
+@keyframes sit-in { 0% { transform: translateY(-8%) scaleY(1.06); } 60% { transform: translateY(2%) scaleY(0.96); } 100% { transform: none; } }
+.tp-sit-in [data-part="body-wrap"] { transform-box: view-box; transform-origin: 50% 88%; animation: sit-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+/* Phone corner peek: pops up from the bottom edge. */
+@keyframes corner-in { from { translate: 0 60%; } to { translate: 0 0; } }
+.tp-corner svg { animation: corner-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+/* Tricks (click Teddy). */
+@keyframes trick-hop { 0%, 100% { translate: 0 0; } 30% { translate: 0 -28%; } 55% { translate: 0 0; } 75% { translate: 0 -12%; } }
+@keyframes trick-spin { 0% { scale: 1 1; } 25% { scale: -1 1; } 50% { scale: 1 1; } 75% { scale: -1 1; } 100% { scale: 1 1; } }
+@keyframes trick-tilt { 0%, 100% { rotate: 0deg; } 30% { rotate: -14deg; } 65% { rotate: 12deg; } }
+@keyframes trick-woof { 0%, 100% { scale: 1; } 20%, 60% { scale: 1.08 0.94; } 40%, 80% { scale: 1; } }
+@keyframes trick-sneeze { 0%, 30% { rotate: 0deg; } 45% { rotate: -8deg; translate: 0 -4%; } 60% { rotate: 6deg; translate: 0 2%; } 100% { rotate: 0deg; translate: 0 0; } }
+@keyframes trick-beg { 0%, 100% { rotate: 0deg; translate: 0 0; } 25%, 75% { rotate: -10deg; translate: 0 -8%; } }
+@keyframes trick-bow { 0%, 100% { rotate: 0deg; } 30%, 70% { rotate: 10deg; translate: 0 6%; } }
+@keyframes hearts-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -40px; } }
+.tp-pet > span:first-child { transform-origin: 50% 90%; }
+.trick-hop > span:first-child { animation: trick-hop 1s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.trick-spin > span:first-child { animation: trick-spin 1.2s ease-in-out; }
+.trick-tilt > span:first-child { animation: trick-tilt 1.6s ease-in-out; }
+.trick-woof > span:first-child { animation: trick-woof 0.8s ease-in-out; }
+.trick-love > span:first-child { animation: trick-woof 1s ease-in-out; }
+.trick-sneeze > span:first-child { animation: trick-sneeze 0.9s ease-out; }
+.trick-beg > span:first-child { animation: trick-beg 1.6s ease-in-out; }
+.trick-bow > span:first-child { animation: trick-bow 1.5s ease-in-out; }
+.trick-love [data-part="eyes"], .trick-love [data-part="eyes-happy"] { transition: opacity 0.2s; }
+.trick-love [data-part="eyes"] { opacity: 0; }
+.trick-love [data-part="eyes-happy"] { opacity: 1; }
+.tp-hearts span { animation: hearts-up 1.4s ease-out both; font-size: 1.2rem; }
+.tp-hearts span:nth-child(2) { animation-delay: 0.15s; }
+.tp-hearts span:nth-child(3) { animation-delay: 0.3s; }
+/* Chat: the delivery route draws itself in. */
+@keyframes route-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes route-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
+.tp-route__line { animation: route-draw 1.1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tp-route__home, .tp-route__heart { transform-box: fill-box; transform-origin: 50% 100%; animation: route-pop 0.5s 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.tp-route__paw { animation: route-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }

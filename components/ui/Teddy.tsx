@@ -4,7 +4,7 @@
  * leg walk cycle, head bob and blink. Poses: peek (head over a ledge),
  * sit (full body, standing), basket (sitting in a basket).
  */
-type Pose = "peek" | "sit" | "basket";
+type Pose = "peek" | "sit" | "sitdown" | "basket";
 
 const INK = "#2a170e";
 const FUR = "#f3c47a";
@@ -55,6 +55,9 @@ function Head({ cx, cy, s = 1 }: { cx: number; cy: number; s?: number }) {
         <ellipse cx="19" cy="0" rx="7" ry="8.5" fill={INK} />
         <circle cx="-16.5" cy="-3" r="2.6" fill="#fff" />
         <circle cx="21.5" cy="-3" r="2.6" fill="#fff" />
+      </g>
+      <g data-part="eyes-happy" opacity="0">
+        <path d="M-27 2q8-10 16 0M11 2q8-10 16 0" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
       </g>
       <ellipse cx="-33" cy="14" rx="8" ry="5" fill={BLUSH} opacity=".85" />
       <ellipse cx="33" cy="14" rx="8" ry="5" fill={BLUSH} opacity=".85" />
@@ -126,10 +129,38 @@ export function Teddy({
     );
   }
 
+  if (pose === "sitdown") {
+    return (
+      <svg viewBox="0 0 240 230" className={cls} {...a11y}>
+        <ellipse data-part="shadow" cx="122" cy="200" rx="70" ry="7" fill={INK} opacity=".16" />
+        <g data-part="body-wrap">
+          <g data-part="tail">
+            <path d="M70 186c-22 4-30-8-26-20" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
+            <Fluff cx={44} cy={160} rx={6} ry={6} n={6} r={9} />
+          </g>
+          {/* far front leg */}
+          <path d="M150 150v38q0 8 9 8t9-8v-38" fill={FUR} stroke={INK} strokeWidth="4.5" opacity=".92" />
+          {/* body leaning back + haunch */}
+          <Fluff cx={118} cy={150} rx={34} ry={34} n={12} r={14} />
+          <Fluff cx={96} cy={176} rx={22} ry={14} n={9} r={12} />
+          <ellipse cx="80" cy="194" rx="20" ry="8" fill={FUR_LIGHT} stroke={INK} strokeWidth="4.5" />
+          {/* near front leg */}
+          <path d="M132 152v38q0 8 10 8t10-8v-38" fill={FUR} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+          <ellipse cx="142" cy="194" rx="13" ry="7.5" fill={FUR_LIGHT} stroke={INK} strokeWidth="4.5" />
+          <path d="M138 190v6M146 190v6" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+          {/* collar */}
+          <path d="M116 112q20 14 44 4" stroke="#a3491c" strokeWidth="9" fill="none" strokeLinecap="round" />
+          <path d="M136 122l4 10 6-9z" fill="#ffd98a" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <Head cx={140} cy={70} s={0.95} />
+        </g>
+      </svg>
+    );
+  }
+
   // Standing, side-on, facing right.
   return (
     <svg viewBox="0 0 240 230" className={cls} {...a11y}>
-      <ellipse data-part="shadow" cx="122" cy="222" rx="74" ry="6" fill={INK} opacity=".14" />
+      <ellipse data-part="shadow" cx="134" cy="200" rx="66" ry="7" fill={INK} opacity=".16" />
       <g data-part="body-wrap">
         {/* far legs (behind body) */}
         <g opacity=".92">

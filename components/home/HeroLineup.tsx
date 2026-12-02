@@ -33,7 +33,7 @@ export function HeroLineup({ left, right, children }: { left: LineupCard[]; righ
 
   // Hero "here" flag: false once scrolled ~30% of a screen past the top.
   useEffect(() => {
-    const onScroll = () => setHere(window.scrollY < window.innerHeight * 0.29);
+    const onScroll = () => setHere(window.scrollY < window.innerHeight * 0.33);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -45,7 +45,7 @@ export function HeroLineup({ left, right, children }: { left: LineupCard[]; righ
     let last = -1;
     const timers: number[] = [];
     const tick = () => {
-      if (hovered.current === null && window.scrollY < window.innerHeight * 0.29) {
+      if (hovered.current === null && window.scrollY < window.innerHeight * 0.33) {
         let i = Math.floor(Math.random() * all.length);
         if (i === last) i = (i + 1) % all.length;
         // Phones show fewer cards; skip hidden ones.

@@ -73,7 +73,7 @@ export function ChatSteps() {
   return (
     <div ref={wrap} className="relative mt-10 grid gap-14 lg:grid-cols-2 lg:gap-20">
       {/* mascot stop for this scene (outside the sticky phone so it can be measured) */}
-      <span data-pup-stop data-say="ooh, photos!" aria-hidden="true" className="pointer-events-none absolute top-1/3 left-[46%] h-px w-px" />
+      <span data-pup-stop data-say="ooh, photos!" aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-[46%] h-px w-px" />
       <ol className="space-y-10 lg:space-y-0">
         {STEPS.map((s, i) => {
           const on = !desktop || reduced || active === i;
@@ -148,7 +148,8 @@ function Phone({ visible, typing }: { visible: number; typing: boolean }) {
       Our team will share real photos, health details, and all necessary information directly on WhatsApp.
     </Bubble>,
     <Bubble key="delivery">
-      Once confirmed, we handle everything professionally and ensure your puppy reaches you safely and stress-free. 🐾
+      Once confirmed, we handle everything professionally and ensure your puppy reaches you safely and stress-free.
+      <RouteHome />
     </Bubble>,
   ];
 
@@ -215,5 +216,52 @@ function Bubble({ me, children }: { me?: boolean; children: React.ReactNode }) {
     >
       {children}
     </p>
+  );
+}
+
+/** Little map in the delivery message: a dotted paw route that ends at a home with a heart. */
+function RouteHome() {
+  const paws = [
+    [58, 30, 60],
+    [98, 44, 95],
+    [134, 38, 70],
+  ];
+  return (
+    <svg viewBox="0 0 220 70" className="mt-2 block w-full max-w-56" aria-hidden="true">
+      <path
+        className="tp-route__line"
+        pathLength={1}
+        d="M14 52C60 6 120 70 168 30"
+        fill="none"
+        stroke="#a3491c"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="0.012 0.025"
+      />
+      <circle cx="14" cy="52" r="5" fill="#a3491c" />
+      {paws.map(([x, y, r], i) => (
+        <g
+          key={i}
+          className="tp-route__paw"
+          transform={`translate(${x} ${y}) rotate(${r})`}
+          fill="#a3491c"
+          opacity=".35"
+          style={{ animationDelay: `${0.35 + i * 0.22}s` }}
+        >
+          <ellipse cx="0" cy="2" rx="3.4" ry="2.8" />
+          <circle cx="-3.6" cy="-2.4" r="1.4" />
+          <circle cx="-1.2" cy="-4.4" r="1.4" />
+          <circle cx="1.4" cy="-4.4" r="1.4" />
+          <circle cx="3.8" cy="-2.4" r="1.4" />
+        </g>
+      ))}
+      <path className="tp-route__home" d="M164 32l12-12 12 12v16h-24z" fill="#fff8ea" stroke="#2a170e" strokeWidth="2.6" strokeLinejoin="round" />
+      <path
+        className="tp-route__heart"
+        d="M176 44c-2.2-3-7-2-6.2 1.8.8 3 6.2 5.4 6.2 5.4s5.4-2.4 6.2-5.4c.8-3.8-4-4.8-6.2-1.8z"
+        transform="translate(0 -6)"
+        fill="#d9534f"
+      />
+    </svg>
   );
 }

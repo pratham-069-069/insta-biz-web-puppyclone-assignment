@@ -131,6 +131,7 @@ export function HallwayTrack({ puppies, heading }: { puppies: Puppy[]; heading: 
           </motion.div>
           {/* floorboards */}
           <motion.div
+            data-hall-floor
             className="tp-wood h-20 border-t-[3px] border-cocoa bg-[#dc9b52] md:h-24"
             style={pin ? { backgroundPosition: floorX, backgroundSize: "240px 100%" } : undefined}
           />

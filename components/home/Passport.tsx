@@ -51,7 +51,7 @@ export function Passport() {
                   Why families trust TeddyPups
                 </h2>
               </Reveal>
-              <div data-pup-stop data-say="ooh, a passport!" data-pose="sit" className="absolute right-6 bottom-4 hidden w-32 md:block">
+              <div data-pup-stop data-say="ooh, a passport!" data-pose="sitdown" className="absolute right-6 bottom-4 hidden w-32 md:block">
                 
                 <Teddy pose="sit" />
               </div>
