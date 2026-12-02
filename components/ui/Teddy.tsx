@@ -79,10 +79,13 @@ export function Teddy({
   pose = "sit",
   className,
   label,
+  empty = false,
 }: {
   pose?: Pose;
   className?: string;
   label?: string;
+  /** basket pose only: draw the basket without Teddy in it. */
+  empty?: boolean;
 }) {
   const a11y = label ? { role: "img" as const, "aria-label": label } : { "aria-hidden": true as const };
   const cls = `teddy teddy--${pose} ${className ?? ""}`;
@@ -103,11 +106,22 @@ export function Teddy({
   if (pose === "basket") {
     return (
       <svg viewBox="0 0 240 230" className={cls} {...a11y}>
-        <Head cx={120} cy={92} s={1.2} />
         <ellipse cx="120" cy="150" rx="104" ry="18" fill="#7a4a24" stroke={INK} strokeWidth="5" />
+        {!empty && (
+          <g data-part="snug">
+            <Head cx={120} cy={92} s={1.2} />
+          </g>
+        )}
         <path d="M18 152h204l-20 70H38Z" fill="#d9a35e" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
         <path d="M30 175h180M38 199h164M70 154l6 66M120 154v66M170 154l-6 66" stroke="#a8743a" strokeWidth="3" />
         <ellipse cx="120" cy="152" rx="104" ry="12" fill="none" stroke={INK} strokeWidth="5" />
+        {!empty && (
+          <g data-part="paws">
+            <ellipse cx="92" cy="152" rx="17" ry="11" fill={FUR_LIGHT} stroke={INK} strokeWidth="4.5" />
+            <ellipse cx="148" cy="152" rx="17" ry="11" fill={FUR_LIGHT} stroke={INK} strokeWidth="4.5" />
+            <path d="M86 148v7M95 148v7M142 148v7M151 148v7" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+          </g>
+        )}
       </svg>
     );
   }

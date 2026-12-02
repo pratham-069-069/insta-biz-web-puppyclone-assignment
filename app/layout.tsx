@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a
           href="#main"
-          className="sr-only-focusable fixed top-3 left-3 z-[60] rounded-full border-2 border-cocoa bg-milk px-4 py-2 font-semibold"
+          className="sr-only-focusable fixed top-3 left-3 z-60 rounded-full border-2 border-cocoa bg-milk px-4 py-2 font-semibold"
         >
           Skip to content
         </a>

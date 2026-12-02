@@ -12,12 +12,19 @@ export function Footer() {
       {/* moon */}
       <div aria-hidden="true" className="tp-float absolute top-14 right-[10%] size-14 rounded-full shadow-[inset_-14px_6px_0_0_#ffe3a8] md:size-16" />
       <div className="container-tp relative grid gap-12 pt-20 pb-14 md:grid-cols-12 md:pt-24">
-        <div className="md:col-span-6">
+        <div className="md:col-span-6 md:row-start-1">
           <p className="font-plush text-5xl font-bold text-moon md:text-6xl">Home, at last.</p>
           <p className="mt-5 max-w-md leading-relaxed text-milk/80">{site.about}</p>
-          <Teddy pose="basket" className="teddy--alive mt-10 w-40 md:w-52" label="Teddy, sitting snug in his basket" />
         </div>
-        <nav aria-label="Footer" className="md:col-span-3">
+        {/* Basket: last on phones (where Teddy ends his walk), under the intro on desktop. */}
+        <div className="relative order-last w-40 md:order-none md:col-span-6 md:row-start-2 md:-mt-2 md:w-52">
+          {/* Empty basket stays; the Teddy inside is a mascot stop (hidden while the walking Teddy is active). */}
+          <Teddy pose="basket" empty className="absolute inset-0 h-full w-full" />
+          <div data-pup-stop data-act="basket" className="relative">
+            <Teddy pose="basket" className="teddy--alive block w-full" label="Teddy, sitting snug in his basket" />
+          </div>
+        </div>
+        <nav aria-label="Footer" className="md:col-span-3 md:row-span-2 md:row-start-1">
           <p className="font-hand text-lg text-honey">Explore</p>
           <ul className="mt-4 space-y-3">
             {footerNav.map((l) => (
@@ -29,7 +36,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
+        <div className="md:col-span-3 md:row-span-2 md:row-start-1">
           <p className="font-hand text-lg text-honey">Say hello</p>
           <ul className="mt-4 space-y-3">
             <li>

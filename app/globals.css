@@ -547,3 +547,18 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
   .tp-post__flag { rotate: 0deg; }
   .tp-post__envelope { opacity: 0; }
 }
+
+/* ---------- Teddy settling into the footer basket ---------- */
+@keyframes settle-in {
+  0% { transform: translateY(-38%) scale(0.92, 1.08); }
+  45% { transform: translateY(6%) scale(1.08, 0.92); }
+  70% { transform: translateY(-3%) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes yawn { 0%, 70%, 100% { scale: 1 1; } 80%, 88% { scale: 1.4 1.8; } }
+@keyframes zzz { 0% { opacity: 0; translate: 0 6px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 14px -22px; } }
+.tp-settle { position: relative; }
+.tp-settle [data-part="snug"],
+.tp-settle [data-part="paws"] { transform-box: view-box; transform-origin: 50% 66%; animation: settle-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.tp-settle [data-part="tongue"] { transform-box: fill-box; transform-origin: 50% 0; animation: yawn 6s 1.4s ease-in-out infinite; }
+.tp-zzz { animation: zzz 2.8s 1.6s ease-out infinite both; }

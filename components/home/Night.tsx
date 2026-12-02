@@ -19,7 +19,7 @@ export function Night() {
             Read all questions
           </Button>
           <div data-pup-stop data-say="hmm?" data-pose="sit" className="mt-8 hidden w-32 md:block">
-            <span className="mb-1 ml-14 block font-plush text-4xl font-black text-honey" aria-hidden="true">?</span>
+            <span data-keep className="tp-float mb-1 ml-14 block font-plush text-4xl font-black text-honey" aria-hidden="true">?</span>
             <Teddy pose="sit" />
           </div>
         </div>

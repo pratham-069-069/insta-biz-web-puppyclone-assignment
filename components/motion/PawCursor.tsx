@@ -40,14 +40,16 @@ export function PawCursor() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)");
+    const fine = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!fine.matches || reduced.matches) return;
+    if (reduced.matches) return;
     const el = canvas.current;
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return;
 
-    document.documentElement.dataset.paw = "on";
+    // The paw cursor itself only makes sense with a mouse; the canvas also
+    // draws the prints Teddy leaves while walking (on every device).
+    if (fine) document.documentElement.dataset.paw = "on";
     const prints: Print[] = [];
     let last: { x: number; y: number } | null = null;
     let travelled = 0;
@@ -116,13 +118,22 @@ export function PawCursor() {
       last = null;
     };
 
-    window.addEventListener("pointermove", onMove, { passive: true });
+    const onTeddyPrint = (e: Event) => {
+      const d = (e as CustomEvent<{ x: number; y: number; angle: number }>).detail;
+      side = side === 1 ? -1 : 1;
+      prints.push({ x: d.x, y: d.y, angle: d.angle, side, born: performance.now() });
+      if (prints.length > MAX_PRINTS) prints.shift();
+      wake();
+    };
+    window.addEventListener("tp:print", onTeddyPrint);
+    if (fine) window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", resize);
     return () => {
       delete document.documentElement.dataset.paw;
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("tp:print", onTeddyPrint);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", resize);
     };
