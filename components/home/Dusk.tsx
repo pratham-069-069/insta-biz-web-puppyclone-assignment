@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { captionedFamilies, testimonial } from "@/data/families";
 import { objectPosition } from "@/lib/puppies";
 import { Button } from "@/components/ui/Button";
@@ -6,7 +7,7 @@ import { Teddy } from "@/components/ui/Teddy";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScrollSun } from "@/components/motion/ScrollSun";
 
-const TILTS = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "rotate-1", "-rotate-2", "rotate-2", "-rotate-3"];
+const TILT_DEG = ["-3deg", "2deg", "-1deg", "3deg", "1deg", "-2deg", "2deg", "-3deg"];
 const TAPE = ["bg-white/50", "bg-pink-200/70", "bg-amber-100/70", "bg-white/40"];
 
 /** "Happy families & puppies": sunset skyline, testimonial, and a wall of polaroids. */
@@ -51,13 +52,19 @@ export function Dusk() {
         <div className="relative rounded-t-xl border-x-[3px] border-t-[10px] border-[#5a2e17] bg-[repeating-linear-gradient(180deg,#7b4022_0_38px,#6f391e_38px_40px)] px-4 pt-10 pb-0 md:px-10">
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
             {captionedFamilies.map((f, i) => (
-              <li key={f.src} className={`${TILTS[i % TILTS.length]} relative`}>
+              <li key={f.src} className="relative">
                 <Reveal once={false} delay={(i % 4) * 0.08}>
+                <Link
+                  href="/happy-families"
+                  aria-label={`${f.caption} — see every happy family`}
+                  className="tp-print-btn relative block"
+                  style={{ "--tilt": TILT_DEG[i % TILT_DEG.length] } as React.CSSProperties}
+                >
                 <span
                   aria-hidden="true"
                   className={`absolute -top-3 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-3 ${TAPE[i % TAPE.length]}`}
                 />
-                <figure className="bg-[#fffdf8] p-2 pb-3 text-cocoa shadow-[3px_5px_0_rgb(0_0_0/0.25)] md:p-3">
+                <figure className="tp-polaroid bg-[#fffefb] p-2 pb-3 text-cocoa md:p-3">
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <Image
                       src={f.src}
@@ -70,6 +77,7 @@ export function Dusk() {
                   </div>
                   <figcaption className="mt-2 text-center font-hand text-sm">{f.caption}</figcaption>
                 </figure>
+                </Link>
                 </Reveal>
               </li>
             ))}

@@ -679,3 +679,32 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
 .tp-peek-stop > svg { display: block; width: 100%; }
 @keyframes peek-up { from { opacity: 0; translate: 0 22%; } to { opacity: 1; translate: 0 0; } }
 .tp-peek-rise { animation: peek-up 0.75s 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ---------- Phase 10: polaroid hover + letter blanks (values measured from the reference) ---------- */
+.tp-polaroid {
+  rotate: var(--tilt, 0deg);
+  border-radius: 0.2rem;
+  box-shadow: 0 1px 1px #2a170e1f, 0 10px 20px -8px #2a170e5c;
+  transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tp-print-btn { display: block; border-radius: 0.3rem; cursor: pointer; }
+.tp-print-btn:is(:hover, :focus-visible) .tp-polaroid { translate: 0 -6px; rotate: 0deg; box-shadow: 0 1px 1px #2a170e1f, 0 18px 30px -14px #2a170e6b; }
+.tp-print-btn:active .tp-polaroid { translate: 0 -2px; }
+.tp-print-btn:focus-visible { outline: 3px solid var(--color-caramel); outline-offset: 6px; }
+
+.tp-blank {
+  height: 2.2rem;
+  color: #8e3f15;
+  font-size: 1.12rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2.5px dashed #2a170e73;
+  border-radius: 0.3rem 0.3rem 0 0;
+  outline: none;
+  caret-color: #a24a1a;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.tp-blank::placeholder { color: #5a3a2880; }
+.tp-blank:focus, .tp-blank:focus-visible { border-bottom-style: solid; border-bottom-color: #a24a1a; background-color: #fbe3b499; }
+.tp-blank[aria-invalid="true"] { background-color: #f9cdbf73; border-bottom: 2.5px solid #b3261e; }
+#l-message:focus-visible, #l-message:focus { background-color: #fbe3b459; border-radius: 0.4rem; }

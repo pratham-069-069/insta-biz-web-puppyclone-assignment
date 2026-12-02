@@ -68,17 +68,16 @@ export default function HowItWorksPage() {
         </header>
 
         <section id="two-ways" className="container-tp scroll-mt-28 pt-20" aria-labelledby="two-ways-title">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="font-hand text-rust">choose your way</p>
-              <h2 id="two-ways-title" className="font-plush text-4xl font-black md:text-5xl">
-                Two ways home
-              </h2>
-            </div>
-          </div>
-          <div className="mt-8">
-            <TwoWaysTabs />
-          </div>
+          <TwoWaysTabs
+            heading={
+              <>
+                <p className="font-hand text-xl text-[#8e3f15]">choose your way</p>
+                <h2 id="two-ways-title" className="font-plush text-4xl font-black md:text-5xl">
+                  Two ways home
+                </h2>
+              </>
+            }
+          />
         </section>
 
         <section id="promise" className="container-tp scroll-mt-28 pt-24" aria-labelledby="promise-title">

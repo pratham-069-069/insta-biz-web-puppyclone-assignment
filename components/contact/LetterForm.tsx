@@ -7,8 +7,8 @@ import { PostScene } from "./PostScene";
 
 const initial: EnquiryState = { status: "idle" };
 
-const blank =
-  "mx-1 inline-block border-0 border-b-2 border-dashed border-cocoa/50 bg-transparent px-1 py-0.5 font-hand text-rust placeholder:text-cocoa/40 focus:border-rust focus:outline-none aria-[invalid=true]:border-[#b3261e]";
+// Blanks: dashed underline; on focus it turns solid toffee with a honey highlight (values from the reference).
+const blank = "tp-blank mx-1 inline-block px-1 py-0.5 font-hand";
 
 /** "Dear TeddyPups, my name is ___ …": the contact form written as a letter. */
 export function LetterForm({
