@@ -59,7 +59,7 @@ export default function ContactPage() {
 
               <section className="card-ink relative mt-10 overflow-hidden bg-butter" aria-labelledby="visit-title">
                 <div aria-hidden="true" className="h-8 border-b-[3px] border-cocoa bg-[repeating-linear-gradient(90deg,#c0602c_0_22px,#fff_22px_44px)]" />
-                <div className="relative grid gap-6 p-6 sm:grid-cols-[1fr_auto] md:p-8">
+                <div className="relative grid items-end gap-5 p-6 sm:grid-cols-[minmax(0,1fr)_11rem] md:p-8">
                   <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-24 opacity-50" />
                   <div className="relative">
                     <h2 id="visit-title" className="font-plush text-3xl font-black">
@@ -75,8 +75,8 @@ export default function ContactPage() {
                       Open in Google Maps
                     </a>
                   </div>
-                  <div className="relative mx-auto h-52 w-40 overflow-hidden rounded-t-full border-[3px] border-cocoa">
-                    <Image src={showroom[3].src} alt={showroom[3].alt} fill sizes="160px" className="object-cover" />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[999px_999px_1rem_1rem] border-[3px] border-cocoa bg-honey-soft sm:aspect-[3/4]">
+                    <Image src={showroom[3].src} alt={showroom[3].alt} fill sizes="(min-width: 640px) 176px, 90vw" className="object-cover" />
                   </div>
                 </div>
               </section>

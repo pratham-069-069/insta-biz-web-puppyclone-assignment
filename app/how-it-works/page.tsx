@@ -4,7 +4,7 @@ import { TwoWaysTabs } from "@/components/how/TwoWaysTabs";
 import { Button } from "@/components/ui/Button";
 import { FooterWave, Skyline } from "@/components/ui/Decor";
 import { ChatIcon, HeartIcon, PlaneIcon } from "@/components/ui/Icons";
-import { Teddy } from "@/components/ui/Teddy";
+import { PlayTeddy } from "@/components/how/PlayTeddy";
 import { PlanePath } from "@/components/motion/PlanePath";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -161,7 +161,8 @@ export default function HowItWorksPage() {
             </ul>
           </div>
 
-          <div id="care-title" className="card-ink mt-16 grid items-center gap-8 p-8 md:grid-cols-[1fr_auto] md:p-12">
+          <div id="care-title" className="card-ink relative mt-16 grid items-center gap-8 p-8 md:grid-cols-[1fr_auto] md:p-12">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 rounded-[1.3rem] border-[1.5px] border-dashed border-cocoa/20" />
             <div>
               <h2 className="font-plush text-4xl font-black md:text-5xl">Unique and high quality puppies</h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-cocoa-soft">
@@ -178,7 +179,7 @@ export default function HowItWorksPage() {
                 </Button>
               </div>
             </div>
-            <Teddy pose="sit" className="mx-auto w-40" />
+            <PlayTeddy />
           </div>
         </section>
       </div>

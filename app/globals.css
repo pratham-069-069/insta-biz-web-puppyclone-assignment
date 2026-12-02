@@ -708,3 +708,19 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
 .tp-blank:focus, .tp-blank:focus-visible { border-bottom-style: solid; border-bottom-color: #a24a1a; background-color: #fbe3b499; }
 .tp-blank[aria-invalid="true"] { background-color: #f9cdbf73; border-bottom: 2.5px solid #b3261e; }
 #l-message:focus-visible, #l-message:focus { background-color: #fbe3b459; border-radius: 0.4rem; }
+
+/* ---------- "Ready to play" Teddy (play bow) ---------- */
+.tp-bow [data-part="body-wrap"] { transform-box: view-box; transform-origin: 90px 200px; rotate: 14deg; animation: bow-breathe 1.6s ease-in-out infinite; }
+.tp-bow [data-part="leg-f1"], .tp-bow [data-part="leg-f2"] { rotate: -64deg; }
+.tp-bow [data-part="head"] { translate: 0 6px; }
+.tp-bow [data-part="tail"] { animation: wag 0.55s ease-in-out infinite; }
+.tp-bow [data-part="eyes"] { opacity: 0; }
+.tp-bow [data-part="eyes-happy"] { opacity: 1; }
+.tp-bow [data-part="shadow"] { translate: -6px 0; }
+@keyframes bow-breathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 1.5px; } }
+@keyframes bubble-in { from { opacity: 0; translate: -50% 6px; scale: 0.9; } to { opacity: 1; translate: -50% 0; scale: 1; } }
+.tp-bubble-in { animation: bubble-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tp-bow [data-part="body-wrap"], .tp-bow [data-part="tail"] { animation: none; }
+}
+.tp-bow svg { overflow: visible; }
