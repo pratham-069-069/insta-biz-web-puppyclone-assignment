@@ -23,7 +23,7 @@ export default function NotFound() {
           <p className="mt-5 font-hand">if found, take a tab:</p>
           <div aria-hidden="true" className="mt-2 flex justify-center gap-1">
             {Array.from({ length: 7 }).map((_, i) => (
-              <span key={i} className="h-10 w-6 border-x border-dashed border-cocoa/40 text-[0.6rem] [writing-mode:vertical-rl]">
+              <span key={i} className={`h-10 w-6 origin-top border-x border-dashed border-cocoa/40 text-[0.6rem] transition-[rotate,background-color] duration-[450ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] [writing-mode:vertical-rl] hover:bg-honey-soft ${i % 2 ? "hover:-rotate-[8deg]" : "hover:rotate-[8deg]"}`}>
                 home
               </span>
             ))}

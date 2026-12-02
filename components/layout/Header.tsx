@@ -53,13 +53,15 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={`relative flex flex-col items-center px-2 py-2 text-[0.95rem] font-medium transition-colors lg:px-3 ${
+                        className={`group relative flex flex-col items-center px-2 py-2 text-[0.95rem] font-medium transition-colors lg:px-3 ${
                           active ? "text-rust" : "text-cocoa hover:text-rust"
                         }`}
                       >
                         {item.label}
                         <PawIcon
-                          className={`absolute -bottom-1.5 size-3 transition-opacity ${active ? "opacity-100" : "opacity-0"}`}
+                          className={`absolute -bottom-1.5 size-3 transition-[opacity,scale] duration-[450ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                            active ? "scale-100 opacity-100" : "scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-45"
+                          }`}
                         />
                       </Link>
                     </li>

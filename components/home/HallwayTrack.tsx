@@ -151,7 +151,7 @@ function Door({ puppy: p, colour }: { puppy: Puppy; colour: string }) {
       {/* opens once the door is in the left ~60% of the screen */}
         <Link
           href={`/puppies/${p.slug}`}
-          className="group relative block h-96 w-full md:h-80"
+          className="tp-door-link group relative block h-96 w-full md:h-80"
           aria-label={`Meet ${p.displayName}`}
         >
           <span className="absolute inset-0 overflow-hidden rounded-t-full border-[3px] border-b-0 border-cocoa bg-honey-soft">

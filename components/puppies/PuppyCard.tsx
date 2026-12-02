@@ -15,7 +15,7 @@ export function PuppyCard({ puppy: p, index = 0 }: { puppy: Puppy; index?: numbe
   return (
     <article className={`group relative text-center ${index % 2 ? "sm:mt-6" : ""}`}>
       <Link href={`/puppies/${p.slug}`} className="block focus-visible:outline-none">
-        <div className="relative mx-auto aspect-square w-[88%]">
+        <div className="relative mx-auto aspect-square w-[88%] transition-[rotate,scale] duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-[3deg] group-hover:scale-[1.02]">
           {/* colour wash + sketch ring */}
           <span
             aria-hidden="true"
@@ -31,7 +31,7 @@ export function PuppyCard({ puppy: p, index = 0 }: { puppy: Puppy; index?: numbe
             />
             <path d="M28 40c20-24 50-34 80-32" fill="none" stroke="currentColor" strokeWidth="1.4" opacity=".6" />
           </svg>
-          <span className="absolute inset-[6%] overflow-hidden rounded-full border-[3px] border-cocoa bg-honey-soft">
+          <span className="tp-sketch-photo absolute inset-[6%] overflow-hidden rounded-full border-[3px] border-cocoa bg-honey-soft">
             <Image
               src={p.cover.src}
               alt={p.cover.alt}

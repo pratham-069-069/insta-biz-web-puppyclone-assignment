@@ -46,8 +46,13 @@ export function TwoWaysTabs() {
       <div
         role="tablist"
         aria-label="Two ways home"
-        className="inline-flex rounded-full border-[3px] border-cocoa bg-milk p-1.5 shadow-[var(--shadow-card)]"
+        className="relative inline-grid grid-cols-2 rounded-full border-[3px] border-cocoa bg-milk p-1.5 shadow-[var(--shadow-card)]"
       >
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-rust transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style={{ transform: `translateX(${tab === "local" ? 0 : 100}%)` }}
+        />
         {TABS.map((t, i) => {
           const active = tab === t.key;
           return (
@@ -64,8 +69,8 @@ export function TwoWaysTabs() {
               tabIndex={active ? 0 : -1}
               onClick={() => setTab(t.key)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`rounded-full px-6 py-2 text-center transition-colors md:px-8 ${
-                active ? "bg-rust text-milk" : "text-cocoa hover:bg-butter"
+              className={`relative z-10 rounded-full px-6 py-2 text-center transition-colors duration-300 md:px-8 ${
+                active ? "text-milk" : "text-cocoa"
               }`}
             >
               <span className="block font-plush text-lg font-black">{t.label}</span>
@@ -132,7 +137,7 @@ export function TwoWaysTabs() {
 
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS[t.key].map(([title, body], i) => (
-              <Reveal as="li" delay={i * 0.08} key={title} className="card-ink p-6">
+              <Reveal as="li" delay={i * 0.08} key={title} className="card-ink p-6 transition-[translate,rotate,box-shadow] duration-[400ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:-rotate-[0.6deg] hover:shadow-[9px_12px_0_rgb(42_23_14/0.12)]">
                 <span aria-hidden="true" className={`grid size-12 place-items-center rounded-full text-xl ${STEP_TINTS[i]}`}>
                   {STEP_ICONS[i]}
                 </span>

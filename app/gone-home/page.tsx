@@ -47,7 +47,7 @@ export default function GoneHomePage() {
               <Reveal as="li" key={p.slug} delay={(i % 3) * 0.07}>
                 <Link
                   href={`/puppies/${p.slug}`}
-                  className="group flex items-stretch transition-transform duration-300 hover:-translate-y-1 hover:-rotate-1"
+                  className="group flex items-stretch drop-shadow-[5px_7px_0_rgb(42_23_14/0.16)] transition-[translate,rotate,filter] duration-[450ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:-rotate-1 hover:drop-shadow-[8px_12px_0_rgb(42_23_14/0.18)]"
                 >
                   <span className="relative flex flex-1 items-center gap-4 rounded-l-xl border-[3px] border-r-0 border-cocoa bg-milk p-4 shadow-[4px_5px_0_rgb(42_23_14/0.15)]">
                     <span className="relative size-20 shrink-0 overflow-hidden rounded-full border-[3px] border-cocoa">
@@ -74,7 +74,7 @@ export default function GoneHomePage() {
                     </span>
                   </span>
                   {/* perforated stub */}
-                  <span className="relative grid w-12 place-items-center rounded-r-xl border-[3px] border-l-2 border-dashed border-cocoa bg-honey">
+                  <span className="relative grid w-12 origin-top-left place-items-center rounded-r-xl border-[3px] border-l-2 border-dashed border-cocoa bg-honey transition-[rotate] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-[7deg]">
                     <span className="rotate-90 font-plush text-sm font-black whitespace-nowrap">admit one</span>
                   </span>
                 </Link>

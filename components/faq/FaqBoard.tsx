@@ -54,9 +54,13 @@ export function FaqBoard({ faqs, whatsappHref }: { faqs: Faq[]; whatsappHref: st
             <Accordion
               items={shown.map((f) => ({ id: f.q, title: f.q, body: f.a }))}
               className="space-y-7"
-              itemClassName={(i) =>
-                `relative border-[3px] border-cocoa bg-milk px-5 pt-6 pb-5 text-cocoa shadow-[3px_5px_0_rgb(42_23_14/0.3)] ${
-                  i % 2 ? "sm:ml-10 rotate-[0.6deg]" : "sm:mr-10 -rotate-[0.6deg]"
+              itemClassName={(i, open) =>
+                `relative border-[3px] border-cocoa bg-milk px-5 pt-6 pb-5 text-cocoa transition-[rotate,scale,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                  i % 2 ? "sm:ml-10" : "sm:mr-10"
+                } ${
+                  open
+                    ? "z-10 rotate-0 scale-[1.015] shadow-[8px_14px_0_rgb(42_23_14/0.25)]"
+                    : `shadow-[3px_5px_0_rgb(42_23_14/0.3)] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"}`
                 }`
               }
               renderDecor={(i) => (

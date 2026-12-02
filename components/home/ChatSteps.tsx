@@ -84,7 +84,7 @@ export function ChatSteps() {
             >
               <span
                 className={`grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-cocoa font-plush text-xl font-black transition-colors duration-500 ${
-                  on ? "bg-rust text-milk" : "bg-milk text-cocoa"
+                  on ? "scale-110 bg-rust text-milk" : "bg-milk text-cocoa"
                 }`}
               >
                 {i + 1}

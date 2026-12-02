@@ -89,11 +89,13 @@
     line-height: 1.1;
     border: 2px solid var(--color-cocoa);
     transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease,
-      background-color 0.18s ease;
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease;
     white-space: nowrap;
   }
+  .btn-primary:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 0.6rem 0 -0.1rem var(--color-cocoa); }
+  .btn-wa:hover { transform: translateY(-2px) rotate(1deg); }
   .btn:hover {
     transform: translateY(-2px);
   }
@@ -585,4 +587,18 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
 .tp-lineup[data-here="false"] .tp-lineup__name { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .tp-lineup__ghost, .tp-lineup__photo { transition: none; }
+}
+
+/* ---------- Phase 7: interaction polish ---------- */
+/* Puppy cards: the photo is "drawn in" with a circular wipe as it scrolls into view (reversible). */
+@keyframes sketch-reveal { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@supports (animation-timeline: view()) {
+  .tp-sketch-photo { animation: sketch-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+}
+/* Hallway doors also swing open on hover/focus; the puppy inside leans in a touch when open. */
+.tp-door-link:is(:hover, :focus-visible) .tp-door-leaf { transform: perspective(1400px) rotateY(-82deg); }
+[data-door] img { transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-open="true"] img { scale: 1.04; }
+@media (prefers-reduced-motion: reduce) {
+  .tp-sketch-photo { animation: none !important; }
 }

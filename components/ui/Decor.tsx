@@ -44,13 +44,13 @@ export function Scallops({
 
 export function Logo({ dark = false, withName = true }: { dark?: boolean; withName?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="TeddyPups U.A.E. home">
+    <Link href="/" className="group flex items-center gap-3" aria-label="TeddyPups U.A.E. home">
       <Image
         src="/brand/logo.png"
         alt=""
         width={48}
         height={48}
-        className="size-10 rounded-full md:size-12"
+        className="size-10 rounded-full transition-[rotate] duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-[8deg] md:size-12"
         priority
       />
       {withName && (

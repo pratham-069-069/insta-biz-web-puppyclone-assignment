@@ -57,10 +57,21 @@ export function Accordion({
               id={panelId}
               role="region"
               aria-labelledby={btnId}
-              hidden={!isOpen}
-              className="pt-3 text-[0.95rem] leading-relaxed text-cocoa-soft"
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
             >
-              {item.body}
+              <div className="overflow-hidden">
+                <div
+                  className={`origin-top pt-3 text-[0.95rem] leading-relaxed text-cocoa-soft transition-[opacity,translate] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+                  }`}
+                >
+                  {item.body}
+                </div>
+              </div>
             </div>
           </li>
         );
