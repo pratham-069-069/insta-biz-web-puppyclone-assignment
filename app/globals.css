@@ -724,3 +724,13 @@ html[data-mascot="on"] [data-pup-stop]:not([data-pup-stop="static"]) > :not([dat
   .tp-bow [data-part="body-wrap"], .tp-bow [data-part="tail"] { animation: none; }
 }
 .tp-bow svg { overflow: visible; }
+
+/* ---------- Teddy's paw prints (left on the page, fade out) ---------- */
+.tp-prints { position: absolute; top: 0; left: 0; width: 100%; z-index: 25; pointer-events: none; overflow: clip; }
+.tp-print-paw {
+  position: absolute; top: 0; left: 0; width: 20px; height: 20px; opacity: 0;
+  background: url("data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%23c2622b%27><ellipse cx=%2710%27 cy=%2713.5%27 rx=%275%27 ry=%274.2%27/><ellipse cx=%273.8%27 cy=%278%27 rx=%272%27 ry=%272.5%27 transform=%27rotate(-20 3.8 8)%27/><ellipse cx=%277.6%27 cy=%274.2%27 rx=%272%27 ry=%272.6%27/><ellipse cx=%2712.4%27 cy=%274.2%27 rx=%272%27 ry=%272.6%27/><ellipse cx=%2716.2%27 cy=%278%27 rx=%272%27 ry=%272.5%27 transform=%27rotate(20 16.2 8)%27/></svg>") center / contain no-repeat;
+  animation: teddy-print 2.4s ease-out forwards;
+}
+@keyframes teddy-print { 0% { opacity: 0; scale: 0.4; } 14% { opacity: 0.7; scale: 1.08; } 26% { scale: 1; } 70% { opacity: 0.55; } 100% { opacity: 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .tp-prints { display: none; } }

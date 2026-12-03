@@ -80,3 +80,27 @@ test.describe("forms", () => {
     await expect(page.locator("form").getByRole("alert")).toContainText("Please tell us your name.");
   });
 });
+
+test.describe("mascot", () => {
+  test("Teddy leaves paw prints while walking down the home page", async ({ page, isMobile }) => {
+    test.skip(isMobile, "On phones Teddy sits in the corner and does not walk.");
+    await page.goto("/");
+    await page.waitForSelector(".tp-prints", { state: "attached" });
+    // Count every print stamped during the scroll (they fade and remove themselves).
+    await page.evaluate(() => {
+      const w = window as unknown as { __prints: number };
+      w.__prints = 0;
+      new MutationObserver((m) => m.forEach((r) => (w.__prints += r.addedNodes.length))).observe(
+        document.querySelector(".tp-prints")!,
+        { childList: true },
+      );
+    });
+    for (let i = 0; i < 60; i++) {
+      await page.mouse.wheel(0, 80);
+      await page.waitForTimeout(50);
+    }
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __prints: number }).__prints), { timeout: 10_000 })
+      .toBeGreaterThan(0);
+  });
+});

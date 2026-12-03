@@ -95,7 +95,25 @@ export function Mascot() {
     let face: 1 | -1 = 1;
     let lastY = window.scrollY;
     let lastX: number | null = null;
-    let printAt: number | null = null;
+    // Paw prints are left on the PAGE (document coordinates) so they trail behind as you scroll.
+    let lastDoc: { x: number; y: number } | null = null;
+    let travelled = 0;
+    let side: 1 | -1 = 1;
+    const layer = document.createElement("div");
+    layer.className = "tp-prints";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+    const sizeLayer = () => {
+      layer.style.height = `${document.documentElement.scrollHeight}px`;
+    };
+    const stamp = (px: number, py: number, angle: number) => {
+      const el = document.createElement("span");
+      el.className = "tp-print-paw";
+      el.style.transform = `translate(${px - 10}px, ${py - 10}px) rotate(${angle}rad)`;
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+      layer.appendChild(el);
+      while (layer.childElementCount > 28) layer.firstElementChild?.remove();
+    };
     let stopTimer = 0;
     let raf = 0;
     let tops: number[] = [];
@@ -162,6 +180,7 @@ export function Mascot() {
       // Hero: peek over the blanket while the hero is still in view (as long as the reference holds).
       const uNow = sceneU(sy, vh);
       if (peekEl && (sy < vh * 0.28 || sample(uNow)[6])) {
+        lastDoc = null;
         setPose("peek");
         snap(peekEl);
         setSay(undefined);
@@ -174,6 +193,7 @@ export function Mascot() {
         const br = basketEl.getBoundingClientRect();
         const bottom = document.documentElement.scrollHeight - vh - sy;
         if (br.top < vh - br.height * 0.6 && bottom < vh * 0.6) {
+          lastDoc = null;
           setPose("basket");
           snap(basketEl);
           setSay(undefined);
@@ -219,13 +239,27 @@ export function Mascot() {
       }
       lastX = cx;
 
-      // Paw prints while actually moving across the screen.
-      if (printAt === null || Math.abs(cx - printAt) > w * 0.3) {
-        if (printAt !== null && !hold) {
-          window.dispatchEvent(new CustomEvent("tp:print", { detail: { x: cx, y: feetY - 2, angle: face > 0 ? Math.PI / 2 : -Math.PI / 2 } }));
+      // Paw prints: only while really walking (not holding, sitting, peeking or in the basket).
+      // Measure travel along the path in page coordinates; every stride, stamp a print
+      // beside the paws, alternating left/right and pointing the way he is going.
+      const doc = { x: cx, y: feetY - 3 + sy };
+      if (!hold && !sit && lastDoc) {
+        const dx = doc.x - lastDoc.x;
+        const dy = doc.y - lastDoc.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 0 && d < 400) {
+          travelled += d;
+          if (travelled >= 46) {
+            travelled = 0;
+            side = side === 1 ? -1 : 1;
+            const a = Math.atan2(dy, dx);
+            const ox = -Math.sin(a) * 7 * side;
+            const oy = Math.cos(a) * 7 * side;
+            stamp(doc.x + ox, doc.y + oy, a + Math.PI / 2);
+          }
         }
-        printAt = cx;
       }
+      lastDoc = hold || sit ? null : doc;
     };
 
     const schedule = () => {
@@ -234,7 +268,9 @@ export function Mascot() {
 
     measure();
     update();
+    sizeLayer();
     const ro = new ResizeObserver(() => {
+      sizeLayer();
       measure();
       schedule();
     });
@@ -243,6 +279,7 @@ export function Mascot() {
     window.addEventListener("resize", measure);
     return () => {
       ro.disconnect();
+      layer.remove();
       cancelAnimationFrame(raf);
       window.clearTimeout(stopTimer);
       window.removeEventListener("scroll", schedule);
